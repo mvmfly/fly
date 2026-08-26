@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pilot Breakout Calculator</title>
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #1f2833;
+            --accent: #66fcf1;
+            --accent-dim: #45a29e;
+            --text-main: #c5c6c7;
+            --text-light: #ffffff;
+            --border: #333;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--text-light);
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .half {
+            flex: 1;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            height: 50px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 18px;
+            border-radius: 8px;
+            padding: 0 15px;
+            box-sizing: border-box;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .quick-btns {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-btn {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            height: 44px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quick-btn:active {
+            background-color: var(--accent-dim);
+            color: #000;
+        }
+
+        .results-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--accent);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .result-main {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-main .label {
+            font-size: 14px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .result-main .value {
+            font-size: 48px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            text-align: center;
+        }
+
+        .result-sub {
+            flex: 1;
+        }
+
+        .result-sub .label {
+            font-size: 12px;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .result-sub .value {
+            font-size: 22px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .disclaimer {
+            font-size: 11px;
+            color: #777;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Breakout Altitude Calculator</h1>
+
+    <!-- Visibility Input -->
+    <div class="input-group">
+        <label>Reported Visibility / RVR</label>
+        <div class="row">
+            <input type="number" id="visInput" value="2400" inputmode="decimal">
+            <select id="visUnit">
+                <option value="ft">RVR (Feet)</option>
+                <option value="m">RVR (Meters)</option>
+                <option value="sm">Vis (Statute Miles)</option>
+            </select>
+        </div>
+        <div class="quick-btns" id="quickBtns">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Approach Lights Input -->
+    <div class="input-group">
+        <label>Approach Lighting System (ALS)</label>
+        <select id="alsInput">
+            <option value="2400">ALSF-1/2 (2,400 ft)</option>
+            <option value="1500">ODALS (1,500 ft)</option>
+            <option value="1400">MALSR / SSALR (1,400 ft)</option>
+            <option value="0">None / Visual (0 ft)</option>
+        </select>
+    </div>
+
+    <!-- Approach Parameters -->
+    <div class="input-group">
+        <div class="row">
+            <div class="half">
+                <label>Glideslope (°)</label>
+                <input type="number" id="gsInput" value="3.0" step="0.1" inputmode="decimal">
+            </div>
+            <div class="half">
+                <label>TCH (ft)</label>
+                <input type="number" id="tchInput" value="50" step="1" inputmode="numeric">
+            </div>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Approach Groundspeed (kts)</label>
+        <input type="number" id="speedInput" value="120" step="1" inputmode="numeric">
+    </div>
+
+    <!-- Results Section -->
+    <div class="results-card">
+        <div class="result-main">
+            <div class="label">Breakout Altitude (HAT)</div>
+            <div class="value" id="resAltitude">-- ft</div>
+        </div>
+        <div class="result-row">
+            <div class="result-sub">
+                <div class="label">Dist to Threshold</div>
+                <div class="value" id="resDistance">-- nm</div>
+            </div>
+            <div class="result-sub">
+                <div class="label">Time to Threshold</div>
+                <div class="value" id="resTime">-- sec</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="disclaimer">
+        Assuming straight-in approach on glidepath. Breakout occurs when slant range equals forward visibility and the first element of the approach lights (or runway threshold) is in view. For situational awareness only; do not replace certified avionics or approved procedure minimums.
+    </div>
+</div>
+
+<script>
+    // Configuration for quick buttons
+    const quickValues = {
+        'ft': [1200, 1800, 2400, 4000, 5000],
+        'm': [350, 550, 800, 1200, 1500],
+        'sm': [0.25, 0.5, 0.75, 1, 1.5]
+    };
+    
+    const unitLabels = {
+        'ft': ['1200', '1800', '2400', '4000', '5000'],
+        'm': ['350m', '550m', '800m', '1200m', '1500m'],
+        'sm': ['1/4', '1/2', '3/4', '1', '1.5']
+    };
+
+    const unitSelect = document.getElementById('visUnit');
+    const visInput = document.getElementById('visInput');
+    const quickBtns = document.getElementById('quickBtns');
+
+    function updateQuickBtns() {
+        const unit = unitSelect.value;
+        quickBtns.innerHTML = '';
+        const values = quickValues[unit];
+        const labels = unitLabels[unit];
+        
+        values.forEach((val, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quick-btn';
+            btn.innerText = labels[i];
+            btn.onclick = () => {
+                visInput.value = val;
+                calculate();
+            };
+            quickBtns.appendChild(btn);
+        });
+    }
+
+    function calculate() {
+        let visVal = parseFloat(document.getElementById('visInput').value);
+        let visUnit = document.getElementById('visUnit').value;
+        let als = parseFloat(document.getElementById('alsInput').value);
+        let gs = parseFloat(document.getElementById('gsInput').value);
+        let tch = parseFloat(document.getElementById('tchInput').value);
+        let speed = parseFloat(document.getElementById('speedInput').value);
+
+        if (isNaN(visVal) || visVal <= 0) visVal = 0;
+        if (isNaN(gs) || gs <= 0) gs = 3.0;
+        if (isNaN(tch) || tch < 0) tch = 50;
+        if (isNaN(speed) || speed <= 0) speed = 120;
+        
+        // Convert input visibility to feet
+        let visFt = 0;
+        if (visUnit === 'ft') {
+            visFt = visVal;
+        } else if (visUnit === 'm') {
+            visFt = visVal * 3.28084;
+        } else if (visUnit === 'sm') {
+            visFt = visVal * 5280;
+        }
+
+        // Horizontal distance from threshold when the first element becomes visible
+        let xThreshold = visFt + als;
+        
+        // Convert glideslope to radians
+        let gsRad = gs * Math.PI / 180;
+        
+        // Height formula: H = (Distance * tan(GS)) + TCH
+        let altitude = (xThreshold * Math.tan(gsRad)) + tch;
+        
+        // Distance in Nautical Miles
+        let distNm = xThreshold / 6076.12;
+
+        // Time to threshold in seconds
+        let speedFps = speed * 1.68781;
+        let timeSec = xThreshold / speedFps;
+
+        // Update UI
+        document.getElementById('resAltitude').innerText = Math.round(altitude) + ' ft';
+        document.getElementById('resDistance').innerText = distNm.toFixed(1) + ' nm';
+        document.getElementById('resTime').innerText = Math.round(timeSec) + ' sec';
+    }
+
+    // Event Listeners
+    document.querySelectorAll('input, select').forEach(input => {
+        input.addEventListener('input', calculate);
+    });
+
+    unitSelect.addEventListener('change', () => {
+        // Auto-convert standard value based on unit change to keep UX smooth
+        if(unitSelect.value === 'sm') visInput.value = 0.5;
+        if(unitSelect.value === 'ft') visInput.value = 2400;
+        if(unitSelect.value === 'm') visInput.value = 800;
+        
+        updateQuickBtns();
+        calculate();
+    });
+
+    // Initialization
+    updateQuickBtns();
+    calculate();
+</script>
+
+</body>
+</html>
