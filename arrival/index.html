@@ -12,1587 +12,2519 @@
 
   <title>Flight Crew Announcement Tool - Singapore Airlines</title>
   <style>
-    /* General Styles */
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
     :root {
-        --primary-color: #00529b;
-        --primary-hover: #003d73;
-        --bg-color: #f4f7f6;
-        --container-bg: #ffffff;
-        --text-color: #333;
-        --border-color: #e0e0e0;
-        --input-bg: #fff;
-        --input-border: #ccc;
-        --tab-inactive: #e9ecef;
-        --tab-active-text: #00529b;
-        --live-clock-bg: #e3f2fd;
-        --live-clock-text: #0d47a1;
-        --live-clock-border: #bbdefb;
+      --primary-color: #00529b;
+      --primary-hover: #003d73;
+      --accent-gold: #c89211;
+      --accent-gold-bg: rgba(200, 146, 17, 0.08);
+      --accent-gold-border: rgba(200, 146, 17, 0.35);
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --text-color: #222222;
+      --text-muted: #5a6772;
+      --border-color: #dce2e8;
+      --input-bg: #ffffff;
+      --input-border: #c5cfd8;
+      --tab-bar-bg: #edf1f5;
+      --tab-active-text: #00529b;
+      --panel-bg: #f8fafb;
+      --speaker-bg: rgba(0, 82, 155, 0.05);
+      --speaker-border: rgba(0, 82, 155, 0.22);
+      --live-clock-bg: #e3f2fd;
+      --live-clock-text: #0d47a1;
+      --live-clock-border: #bbdefb;
+      --badge-active-bg: rgba(40, 167, 69, 0.14);
+      --badge-active-text: #1e7e34;
+      --badge-inactive-bg: rgba(108, 117, 125, 0.16);
+      --badge-inactive-text: #5a6268;
+      --toast-bg: #1e293b;
+      --toast-text: #ffffff;
     }
 
     body.night-mode {
-        --primary-color: #5dade2;
-        --primary-hover: #85c1e9;
-        --bg-color: #2c3e50;
-        --container-bg: #34495e;
-        --text-color: #ecf0f1;
-        --border-color: #4a6fa5;
-        --input-bg: #2c3e50;
-        --input-border: #566573;
-        --tab-inactive: #4a6278;
-        --tab-active-text: #2c3e50;
-        --live-clock-bg: #1c2833;
-        --live-clock-text: #5dade2;
-        --live-clock-border: #34495e;
+      --primary-color: #5dade2;
+      --primary-hover: #85c1e9;
+      --accent-gold: #f0b429;
+      --accent-gold-bg: rgba(240, 180, 41, 0.1);
+      --accent-gold-border: rgba(240, 180, 41, 0.35);
+      --bg-color: #1a2530;
+      --card-bg: #243442;
+      --text-color: #ecf0f1;
+      --text-muted: #b0bec5;
+      --border-color: #364b5e;
+      --input-bg: #1a2530;
+      --input-border: #465f75;
+      --tab-bar-bg: #1f2d3a;
+      --tab-active-text: #5dade2;
+      --panel-bg: #1f2d3a;
+      --speaker-bg: rgba(93, 173, 226, 0.1);
+      --speaker-border: rgba(93, 173, 226, 0.3);
+      --live-clock-bg: #16222c;
+      --live-clock-text: #5dade2;
+      --live-clock-border: #364b5e;
+      --badge-active-bg: rgba(46, 204, 113, 0.2);
+      --badge-active-text: #58d68d;
+      --badge-inactive-bg: rgba(189, 195, 199, 0.15);
+      --badge-inactive-text: #b0bec5;
+      --toast-bg: #f0b429;
+      --toast-text: #1a2530;
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      font-size: 14px;
-      box-sizing: border-box;
       width: 100%;
       min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
       background-color: var(--bg-color);
       color: var(--text-color);
-      transition: background-color 0.3s, color 0.3s;
-      
-      /* Prevents accidental pull-to-refresh on iPad/iOS Safari */
+      transition: background-color 0.25s ease, color 0.25s ease;
       overscroll-behavior-y: none;
       -webkit-overflow-scrolling: touch;
     }
 
     body {
+      padding: 14px 12px 40px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 10px;
     }
 
-    .container {
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & HEADER
+       ========================================================================== */
+    .app-shell {
       width: 100%;
-      max-width: 850px;
-      background-color: var(--container-bg);
-      border-radius: 8px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      padding: 0;
+      max-width: 1360px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .app-header {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ops-pill {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    body.night-mode .ops-pill {
+      color: #1a2530;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-color);
+      letter-spacing: -0.2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .status-pill.active {
+      background-color: var(--badge-active-bg);
+      color: var(--badge-active-text);
+    }
+
+    .status-pill.inactive {
+      background-color: var(--badge-inactive-bg);
+      color: var(--badge-inactive-text);
+    }
+
+    /* ==========================================================================
+       ADAPTIVE WORKSPACE GRID (IPAD PORTRAIT VS LANDSCAPE)
+       ========================================================================== */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+      width: 100%;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(400px, 46%) 1fr;
+        gap: 20px;
+      }
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
       overflow: hidden;
-      transition: background-color 0.3s;
+      min-width: 0;
     }
 
-    /* Heading Area */
-    .heading-container {
-        padding: 20px 25px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid var(--border-color);
-    }
-    .heading-container h3 {
-        margin: 0;
-        font-size: 20px;
-        color: var(--primary-color);
-    }
-    
-    /* Tabs */
+    /* ==========================================================================
+       NAVIGATION TABS
+       ========================================================================== */
     .tabs {
-        display: flex;
-        background-color: var(--tab-inactive);
-        overflow-x: auto;
-        border-bottom: 1px solid var(--border-color);
-        -webkit-overflow-scrolling: touch;
+      display: flex;
+      background-color: var(--tab-bar-bg);
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
+
     .tab-button {
-        flex: 1;
-        padding: 12px 15px;
-        border: none;
-        background: none;
-        cursor: pointer;
-        font-weight: 600;
-        color: #666;
-        white-space: nowrap;
-        transition: all 0.2s;
-        border-bottom: 3px solid transparent;
-        min-width: 100px;
-        text-align: center;
+      flex: 1 0 auto;
+      padding: 13px 14px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      text-align: center;
     }
-    body.night-mode .tab-button { color: #ccc; }
-    
+
     .tab-button:hover {
-        background-color: rgba(0,0,0,0.05);
+      background-color: rgba(0, 0, 0, 0.04);
+      color: var(--text-color);
     }
+
     .tab-button.active {
-        color: var(--tab-active-text);
-        border-bottom-color: var(--primary-color);
-        background-color: var(--container-bg);
-    }
-    body.night-mode .tab-button.active {
-        color: var(--primary-color);
-        background-color: var(--container-bg);
+      color: var(--tab-active-text);
+      border-bottom-color: var(--primary-color);
+      background-color: var(--card-bg);
     }
 
-    /* Content Sections */
     .tab-content {
-        display: none;
-        padding: 25px;
-        animation: fadeIn 0.3s;
+      display: none;
+      padding: 20px;
     }
+
     .tab-content.active {
-        display: block;
-    }
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
+      display: block;
     }
 
-    /* Form Elements */
+    /* ==========================================================================
+       FORMS, PANELS & INPUTS
+       ========================================================================== */
     .form-section {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
+
     .form-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 15px;
-        align-items: flex-end;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
     }
+
     .form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        flex: 1;
-        min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1 1 160px;
+      min-width: 0;
     }
-    .form-group.small { flex: 0 1 120px; min-width: 100px; }
-    .form-group.medium { flex: 2; }
-    
+
+    .form-group.small {
+      flex: 0 1 115px;
+      min-width: 95px;
+    }
+
     label {
-        font-weight: 600;
-        font-size: 0.85em;
-        color: var(--text-color);
-        opacity: 0.9;
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--text-color);
     }
-    
-    input[type="text"], input[type="number"], input[type="time"], select, textarea {
-        font-family: inherit;
-        font-size: 14px;
-        padding: 8px;
-        border: 1px solid var(--input-border);
-        border-radius: 5px;
-        width: 100%;
-        box-sizing: border-box;
-        background-color: var(--input-bg);
-        color: var(--text-color);
-    }
-    
+
+    input[type="text"],
+    input[type="number"],
+    select,
     textarea {
-        resize: vertical;
-        min-height: 400px;
-        line-height: 1.5;
-        font-size: 15px;
-    }
-    
-    input:focus, select:focus, textarea:focus {
-        border-color: var(--primary-color);
-        outline: none;
-        box-shadow: 0 0 0 2px rgba(0, 82, 155, 0.2);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 10px;
+      border: 1px solid var(--input-border);
+      border-radius: 7px;
+      width: 100%;
+      background-color: var(--input-bg);
+      color: var(--text-color);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    /* Duration Input Group */
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0, 82, 155, 0.18);
+    }
+
+    body.night-mode input:focus,
+    body.night-mode select:focus,
+    body.night-mode textarea:focus {
+      box-shadow: 0 0 0 3px rgba(93, 173, 226, 0.25);
+    }
+
     .duration-input-group {
-        display: flex;
-        gap: 5px;
-    }
-    .duration-input-group input {
-        flex: 1;
-    }
-    .duration-input-group select {
-        flex: 1;
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
 
-    /* Special Groups */
-    .airport-selection-row {
-        align-items: flex-start;
+    .duration-input-group input,
+    .duration-input-group select {
+      flex: 1;
     }
-    .swap-btn-container {
-        display: flex;
-        align-items: center;
-        padding-top: 25px;
-    }
-    #swapAirportsButton {
-        background: none;
-        border: 1px solid var(--input-border);
-        border-radius: 50%;
-        width: 30px;
-        height: 30px;
-        cursor: pointer;
-        color: var(--text-color);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    #swapAirportsButton:hover { background-color: rgba(0,0,0,0.05); }
 
     .checkbox-group {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 5px;
-        font-size: 0.9em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
     }
-    .checkbox-group input { width: auto; }
-    
+
+    .checkbox-group input[type="checkbox"],
+    .checkbox-group input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--primary-color);
+      flex-shrink: 0;
+    }
+
+    .checkbox-group label {
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .disabled-option {
+      opacity: 0.55;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin: 2px 0 0 0;
+    }
+
+    .sub-indent {
+      margin-left: 24px;
+    }
+
+    /* Panels */
     .panel {
-        background-color: rgba(0,0,0,0.03);
-        border: 1px solid var(--border-color);
-        padding: 15px;
-        border-radius: 6px;
-        margin-bottom: 10px;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
+
     .panel-title {
-        font-weight: bold;
-        margin-bottom: 10px;
-        font-size: 0.9em;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--primary-color);
-    }
-    
-    /* Live Clock Panel */
-    .live-clock-panel {
-        background-color: var(--live-clock-bg);
-        border: 1px solid var(--live-clock-border);
-        color: var(--live-clock-text);
-        padding: 10px 15px;
-        border-radius: 6px;
-        margin-bottom: 10px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        animation: fadeIn 0.5s;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary-color);
     }
 
-    /* Speaker Config Panel (Shared) */
     .speaker-config {
-        background-color: rgba(0,82,155,0.05);
-        border: 1px solid rgba(0,82,155,0.2);
-        padding: 12px;
-        border-radius: 6px;
-        margin-bottom: 15px;
-        display: flex;
-        gap: 15px;
-        flex-wrap: wrap;
-        align-items: flex-end;
-    }
-    body.night-mode .speaker-config {
-        background-color: rgba(93, 173, 226, 0.1);
-        border-color: rgba(93, 173, 226, 0.3);
+      background-color: var(--speaker-bg);
+      border: 1px solid var(--speaker-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
     }
 
-    /* Output Area */
-    .output-section {
-        margin-top: 25px;
-        padding-top: 20px;
-        border-top: 1px solid var(--border-color);
+    /* Embellished Mode Gold Panel */
+    .embellished-panel {
+      background-color: var(--accent-gold-bg);
+      border: 1px solid var(--accent-gold-border);
+      border-radius: 9px;
+      padding: 14px;
     }
 
-    /* Buttons */
-    .button-toolbar {
-        display: flex;
-        gap: 10px;
-        margin-top: 10px;
-        flex-wrap: wrap;
+    .embellished-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .button {
-        background-color: var(--primary-color);
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 5px;
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 14px;
-        transition: opacity 0.2s;
+
+    .embellished-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent-gold);
     }
-    .button:hover { opacity: 0.9; }
-    .button.secondary { background-color: #6c757d; }
-    .button.danger { background-color: #dc3545; }
-    .button.success { background-color: #28a745; }
-    .button.outline { background-color: transparent; border: 1px solid var(--input-border); color: var(--text-color); }
-    
-    /* Toggle Switch */
+
+    .embellished-suboptions {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--accent-gold-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sub-divider {
+      border: none;
+      border-top: 1px solid var(--accent-gold-border);
+      margin: 0;
+      opacity: 0.5;
+    }
+
+    /* Airport Swap Row */
+    .airport-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .swap-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 24px;
+    }
+
+    #swapAirportsButton {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--input-border);
+      background-color: var(--input-bg);
+      color: var(--text-color);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    #swapAirportsButton:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    /* ==========================================================================
+       CUSTOM TOGGLE SWITCHES
+       ========================================================================== */
     .switch {
       position: relative;
       display: inline-block;
-      width: 40px;
-      height: 20px;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
     }
-    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
     .slider {
       position: absolute;
       cursor: pointer;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #ccc;
-      transition: .4s;
-      border-radius: 20px;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #b8c2cc;
+      transition: background-color 0.25s ease;
+      border-radius: 24px;
     }
-    .slider:before {
+
+    .slider::before {
       position: absolute;
       content: "";
-      height: 16px; width: 16px;
-      left: 2px; bottom: 2px;
-      background-color: white;
-      transition: .4s;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: transform 0.25s ease;
       border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
     }
-    input:checked + .slider { background-color: var(--primary-color); }
-    input:checked + .slider:before { transform: translateX(20px); }
 
-    .hidden { display: none !important; }
-    
-    /* Helper classes for text */
-    .note { font-size: 0.8em; font-style: italic; opacity: 0.7; margin-top: 4px; }
+    .switch input:checked + .slider {
+      background-color: var(--primary-color);
+    }
+
+    .switch input:checked + .slider.gold {
+      background-color: var(--accent-gold);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .button-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .button {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      transition: opacity 0.15s, transform 0.1s, background-color 0.2s;
+    }
+
+    body.night-mode .button {
+      color: #1a2530;
+    }
+
+    .button:hover {
+      opacity: 0.92;
+    }
+
+    .button:active {
+      transform: scale(0.98);
+    }
+
+    .button.secondary {
+      background-color: #5c6b77;
+      color: #ffffff;
+    }
+
+    body.night-mode .button.secondary {
+      background-color: #465f75;
+      color: #ecf0f1;
+    }
+
+    .button.copied {
+      background-color: #28a745;
+      color: #ffffff;
+    }
+
+    .button.outline {
+      background-color: transparent;
+      border: 1px solid var(--input-border);
+      color: var(--text-color);
+    }
+
+    .button.subtle {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 8px 13px;
+      font-size: 12.5px;
+    }
+
+    .button.subtle:hover {
+      color: var(--text-color);
+      border-color: var(--input-border);
+    }
+
+    /* ==========================================================================
+       OUTPUT PANEL, LIVE CLOCK & AUTO-EXPANDING TEXTAREA
+       ========================================================================== */
+    .output-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .live-clock-panel {
+      background-color: var(--live-clock-bg);
+      border: 1px solid var(--live-clock-border);
+      color: var(--live-clock-text);
+      padding: 11px 14px;
+      border-radius: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .clock-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .clock-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .clock-hint {
+      font-size: 11.5px;
+      opacity: 0.85;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .output-header label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .font-btn {
+      background-color: var(--panel-bg);
+      color: var(--text-color);
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 36px;
+    }
+
+    .font-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    .font-size-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 34px;
+      text-align: center;
+    }
+
+    #mainOutput {
+      width: 100%;
+      min-height: 220px;
+      overflow: hidden;
+      resize: none;
+      line-height: 1.65;
+      font-size: 16px;
+      padding: 16px;
+      border-radius: 9px;
+      background-color: var(--input-bg);
+      color: var(--text-color);
+      border: 1px solid var(--input-border);
+      display: block;
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    #toastNotification {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 10px 20px;
+      border-radius: 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 9999;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toastNotification.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       MOBILE / SMALL SCREEN REFINEMENTS
+       ========================================================================== */
+    @media (max-width: 600px) {
+      body {
+        padding: 8px 6px 32px 6px;
+      }
+      .app-header {
+        padding: 12px 14px;
+      }
+      .tab-content,
+      .output-card {
+        padding: 14px;
+      }
+      .swap-container {
+        width: 100%;
+        padding-top: 0;
+      }
+      .sub-indent {
+        margin-left: 12px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <!-- Header -->
-    <div class="heading-container">
-      <h3>Flight Crew Announcement Tool</h3>
-      <div style="display: flex; gap: 15px; align-items: center;">
-        <span style="font-size: 0.85em; opacity: 0.8;">Night Mode</span>
-        <label class="switch" title="Toggle Day/Night Mode">
-          <input type="checkbox" id="darkModeToggle">
-          <span class="slider round"></span>
-        </label>
+  <div class="app-shell">
+    <!-- HEADER BAR -->
+    <header class="app-header">
+      <div class="brand-area">
+        <span class="ops-pill">SQ OPS</span>
+        <h1>Flight Crew Announcement Tool</h1>
       </div>
-    </div>
+      <div class="header-controls">
+        <div class="toggle-control" title="Prevent screen from dimming or auto-locking">
+          <span>Keep Awake</span>
+          <label class="switch">
+            <input type="checkbox" id="wakeLockToggle" checked>
+            <span class="slider"></span>
+          </label>
+          <span id="wakeLockBadge" class="status-pill inactive">Standby</span>
+        </div>
+        <div class="toggle-control" title="Toggle Cockpit Night Mode">
+          <span>Night Mode</span>
+          <label class="switch">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </header>
 
-    <!-- Navigation Tabs -->
-    <div class="tabs">
-        <button class="tab-button active" onclick="openTab('welcome')">Welcome</button>
-        <button class="tab-button" onclick="openTab('arrival')">Arrival</button>
-        <button class="tab-button" onclick="openTab('irrops')">Irregularities</button>
-        <button class="tab-button" onclick="openTab('creeping')">Creeping Delay</button>
-        <button class="tab-button" onclick="openTab('turbulence')">Turbulence</button>
-        <button class="tab-button" onclick="openTab('misc')">Misc</button>
-    </div>
+    <!-- ADAPTIVE WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT COLUMN: TABS & INPUT FORMS -->
+      <section class="card">
+        <nav class="tabs" role="tablist">
+          <button type="button" class="tab-button" data-tab="welcome" onclick="openTab('welcome')">Welcome</button>
+          <button type="button" class="tab-button active" data-tab="arrival" onclick="openTab('arrival')">Arrival</button>
+          <button type="button" class="tab-button" data-tab="irrops" onclick="openTab('irrops')">Irregularities</button>
+          <button type="button" class="tab-button" data-tab="creeping" onclick="openTab('creeping')">Creeping Delay</button>
+          <button type="button" class="tab-button" data-tab="turbulence" onclick="openTab('turbulence')">Turbulence</button>
+          <button type="button" class="tab-button" data-tab="misc" onclick="openTab('misc')">Misc</button>
+        </nav>
 
-    <!-- TAB: WELCOME -->
-    <div id="welcome" class="tab-content active">
-        <div class="form-section">
+        <!-- TAB 1: WELCOME -->
+        <div id="welcome" class="tab-content">
+          <div class="form-section">
             <div class="form-group">
-                <label>Announcing Pilot</label>
-                <select id="welc_speakerRole">
-                    <option value="Captain">Captain</option>
-                    <option value="Pilot">Pilot</option>
-                </select>
+              <label for="welc_speakerRole">Announcing Pilot</label>
+              <select id="welc_speakerRole">
+                <option value="Captain">Captain</option>
+                <option value="Pilot">Pilot</option>
+              </select>
             </div>
 
             <div class="form-row">
-                <div class="form-group">
-                    <label>Captain Name</label>
-                    <input type="text" id="welc_captainName" placeholder="e.g. Captain Tan">
-                </div>
-                <div class="form-group">
-                    <label>Assisting Pilot(s)</label>
-                    <input type="text" id="welc_assistPilot" placeholder="e.g. Pilot Lee">
-                </div>
+              <div class="form-group">
+                <label for="welc_captainName">Captain Name</label>
+                <input type="text" id="welc_captainName" placeholder="e.g. Captain Tan">
+              </div>
+              <div class="form-group">
+                <label for="welc_assistPilot">Assisting Pilot(s)</label>
+                <input type="text" id="welc_assistPilot" placeholder="e.g. Pilot Lee">
+              </div>
             </div>
+
             <div class="form-row">
-                <div class="form-group small">
-                    <label>Flight No.</label>
-                    <input type="text" id="welc_flightNo" placeholder="SQ...">
+              <div class="form-group small">
+                <label for="welc_flightNo">Flight No.</label>
+                <input type="text" id="welc_flightNo" placeholder="SQ...">
+              </div>
+              <div class="form-group">
+                <label for="welc_destination">Destination</label>
+                <input type="text" id="welc_destination" placeholder="City Name">
+              </div>
+              <div class="form-group">
+                <label>Flight Time</label>
+                <div class="duration-input-group">
+                  <input type="number" id="welc_flightHours" placeholder="HR" min="0">
+                  <span style="font-weight:700;">:</span>
+                  <input type="number" id="welc_flightMinutes" placeholder="MIN" min="0" max="59">
                 </div>
-                <div class="form-group">
-                    <label>Destination</label>
-                    <input type="text" id="welc_destination" placeholder="City Name">
-                </div>
-                <div class="form-group medium">
-                    <label>Flight Time</label>
-                    <div class="duration-input-group">
-                        <input type="number" id="welc_flightHours" placeholder="HR" min="0">
-                        <span style="align-self:center;">:</span>
-                        <input type="number" id="welc_flightMinutes" placeholder="MIN" min="0" max="59">
-                    </div>
-                </div>
+              </div>
             </div>
+
             <div class="form-group">
-                <label>Cabin Crew In-Charge</label>
-                <input type="text" id="welc_cicName" placeholder="e.g. Inflight Manager Smith">
+              <label for="welc_cicName">Cabin Crew In-Charge</label>
+              <input type="text" id="welc_cicName" placeholder="e.g. Inflight Manager Smith">
             </div>
-            
+
             <div class="panel">
-                <div class="panel-title">Configuration</div>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="welc_hasIFE" checked>
-                    <label for="welc_hasIFE">Aircraft has IFE System</label>
-                </div>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="welc_isUS" onchange="toggleUSWelcome()">
-                    <label for="welc_isUS">US Sector (Security Announcement)</label>
-                </div>
+              <div class="panel-title">Configuration</div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="welc_embellished">
+                <label for="welc_embellished"><strong>Embellished Announcement</strong> (Warmer greeting &amp; closing)</label>
+              </div>
+              <div class="form-group" style="margin-top:4px;">
+                <label for="welc_festive">Festive / Seasonal Greeting</label>
+                <select id="welc_festive">
+                  <option value="none">None</option>
+                  <option value="new_year">New Year</option>
+                  <option value="cny">Lunar New Year</option>
+                  <option value="hari_raya">Hari Raya Aidilfitri</option>
+                  <option value="deepavali">Deepavali</option>
+                  <option value="national_day">Singapore National Day</option>
+                  <option value="christmas">Christmas</option>
+                  <option value="seasons">Season's Greetings</option>
+                  <option value="custom">Custom Greeting...</option>
+                </select>
+                <input type="text" id="welc_festiveCustom" class="hidden" placeholder="Enter custom festive greeting...">
+              </div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="welc_hasIFE" checked>
+                <label for="welc_hasIFE">Aircraft has IFE System</label>
+              </div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="welc_isUS">
+                <label for="welc_isUS">US Sector (Security Announcement)</label>
+              </div>
             </div>
 
             <div class="button-toolbar">
-                <button class="button" onclick="generateWelcome()">Generate Welcome PA</button>
+              <button type="button" class="button" onclick="generateWelcome()">Generate Welcome PA</button>
             </div>
+          </div>
         </div>
-    </div>
 
-    <!-- TAB: ARRIVAL -->
-    <div id="arrival" class="tab-content">
-        <div class="form-section">
-            <!-- Speaker Role -->
+        <!-- TAB 2: ARRIVAL (DEFAULT ACTIVE) -->
+        <div id="arrival" class="tab-content active">
+          <div class="form-section">
+            <!-- Embellished Mode Panel -->
+            <div class="embellished-panel">
+              <div class="embellished-header">
+                <div>
+                  <div class="embellished-title">Embellished Announcement Mode</div>
+                  <p class="note">Warmer SIA delivery with personalised intro, timepiece adjustment, Singapore welcome home, delay guidance &amp; festive greetings.</p>
+                </div>
+                <label class="switch" title="Toggle Embellished Announcement Mode">
+                  <input type="checkbox" id="arr_embellished">
+                  <span class="slider gold"></span>
+                </label>
+              </div>
+
+              <div id="arr_embellishedOptions" class="embellished-suboptions hidden">
+                <!-- Singapore Welcome Home (WSSS Only) -->
+                <div>
+                  <div class="checkbox-group" id="arr_welcomeHomeRow">
+                    <input type="checkbox" id="arr_welcomeHomeToggle" checked>
+                    <label for="arr_welcomeHomeToggle">
+                      <strong>Visitors &amp; Welcome Home Statement (Singapore Arrivals Only)</strong>
+                      <span id="arr_sinStatusBadge" class="status-pill active">Active (SIN)</span>
+                    </label>
+                  </div>
+                  <p id="arr_sinStatusNote" class="note sub-indent">Applies to Singapore (WSSS) arrivals only.</p>
+                </div>
+
+                <hr class="sub-divider">
+
+                <!-- Expected Arrival Delay -->
+                <div>
+                  <div class="checkbox-group">
+                    <input type="checkbox" id="arr_delayToggle">
+                    <label for="arr_delayToggle"><strong>Include Expected Arrival Delay &amp; Ground Staff Assistance</strong></label>
+                  </div>
+                  <p class="note sub-indent">Directs passengers who require connecting flight assistance to approach ground staff upon disembarkation.</p>
+                  <div id="arr_delayReasonGroup" class="hidden sub-indent" style="margin-top:6px;">
+                    <input type="text" id="arr_delayReason" placeholder="Optional reason (e.g. strong headwinds / air traffic congestion)">
+                  </div>
+                </div>
+
+                <hr class="sub-divider">
+
+                <!-- Festive / Seasonal Greeting -->
+                <div class="form-group">
+                  <label for="arr_festive">Festive / Seasonal Greeting</label>
+                  <select id="arr_festive">
+                    <option value="none">None</option>
+                    <option value="new_year">New Year</option>
+                    <option value="cny">Lunar New Year</option>
+                    <option value="hari_raya">Hari Raya Aidilfitri</option>
+                    <option value="deepavali">Deepavali</option>
+                    <option value="national_day">Singapore National Day</option>
+                    <option value="christmas">Christmas</option>
+                    <option value="seasons">Season's Greetings</option>
+                    <option value="custom">Custom Greeting...</option>
+                  </select>
+                  <input type="text" id="arr_festiveCustom" class="hidden" placeholder="Enter custom festive greeting...">
+                </div>
+              </div>
+            </div>
+
+            <!-- Speaker Config -->
             <div class="speaker-config">
-                <div class="form-group" style="flex: 1;">
-                    <label for="arr_speakerRole">Speaker</label>
-                    <select id="arr_speakerRole">
-                        <option value="Captain" selected>Captain</option>
-                        <option value="Pilot">Pilot</option>
-                    </select>
-                </div>
-                <!-- Captain name field specifically for when Pilot is speaking (for closing statement) -->
-                <!-- Default is hidden (since default role is Captain) -->
-                <div class="form-group hidden" id="arr_captainNameGroup" style="flex: 2;">
-                    <label>Captain's Name (for Closing)</label>
-                    <input type="text" id="arr_captainName" placeholder="Captain's Name">
-                </div>
+              <div class="form-group small">
+                <label for="arr_speakerRole">Speaker</label>
+                <select id="arr_speakerRole">
+                  <option value="Captain">Captain</option>
+                  <option value="Pilot">Pilot</option>
+                </select>
+              </div>
+              <div class="form-group hidden" id="arr_pilotNameGroup">
+                <label for="arr_pilotName">Pilot's Name (for Intro)</label>
+                <input type="text" id="arr_pilotName" placeholder="e.g. Alex Tan">
+              </div>
+              <div class="form-group hidden" id="arr_captainNameGroup">
+                <label id="arr_captainNameLabel" for="arr_captainName">Captain's Name (for Closing)</label>
+                <input type="text" id="arr_captainName" placeholder="e.g. Lim">
+              </div>
             </div>
 
             <!-- Airports -->
-            <div class="form-row airport-selection-row">
-                <div class="form-group">
-                    <label>Origin</label>
-                    <input type="text" id="arr_originSearch" placeholder="Search (e.g. SIN, WSSS)">
-                    <select id="arr_originAirport" style="margin-top:5px;"></select>
-                    
-                    <div class="checkbox-group" style="margin-top: 8px;">
-                         <input type="checkbox" id="arr_originManualOffsetToggle">
-                         <label for="arr_originManualOffsetToggle">Manual GMT Offset Override</label>
-                    </div>
-                    <div id="arr_originManualOffsetGroup" class="hidden" style="margin-top: 5px;">
-                        <input type="number" id="arr_originManualOffset" placeholder="Offset (e.g. 8 or -5)" step="0.25">
-                    </div>
+            <div class="airport-row">
+              <div class="form-group">
+                <label for="arr_originAirport">Origin</label>
+                <input type="text" id="arr_originSearch" placeholder="Search (e.g. LHR, EGLL)">
+                <select id="arr_originAirport"></select>
+                <div class="checkbox-group" style="margin-top:4px;">
+                  <input type="checkbox" id="arr_originManualOffsetToggle">
+                  <label for="arr_originManualOffsetToggle">Manual GMT Offset Override</label>
                 </div>
-                <div class="swap-btn-container">
-                    <button id="swapAirportsButton" title="Swap">⇆</button>
+                <div id="arr_originManualOffsetGroup" class="hidden">
+                  <input type="number" id="arr_originManualOffset" placeholder="Offset (e.g. 8 or -5)" step="0.25">
                 </div>
-                <div class="form-group">
-                    <label>Arrival</label>
-                    <input type="text" id="arr_arrivalSearch" placeholder="Search (e.g. LHR, EGLL)">
-                    <select id="arr_arrivalAirport" style="margin-top:5px;"></select>
-                    
-                    <div class="checkbox-group" style="margin-top: 8px;">
-                         <input type="checkbox" id="arr_manualOffsetToggle">
-                         <label for="arr_manualOffsetToggle">Manual GMT Offset Override</label>
-                    </div>
-                    <div id="arr_manualOffsetGroup" class="hidden" style="margin-top: 5px;">
-                        <input type="number" id="arr_manualOffset" placeholder="Offset (e.g. 5.5 or -8)" step="0.25">
-                    </div>
+              </div>
+
+              <div class="swap-container">
+                <button type="button" id="swapAirportsButton" title="Swap Origin and Arrival">⇆</button>
+              </div>
+
+              <div class="form-group">
+                <label for="arr_arrivalAirport">Arrival</label>
+                <input type="text" id="arr_arrivalSearch" placeholder="Search (e.g. SIN, WSSS)">
+                <select id="arr_arrivalAirport"></select>
+                <div class="checkbox-group" style="margin-top:4px;">
+                  <input type="checkbox" id="arr_manualOffsetToggle">
+                  <label for="arr_manualOffsetToggle">Manual GMT Offset Override</label>
                 </div>
+                <div id="arr_manualOffsetGroup" class="hidden">
+                  <input type="number" id="arr_manualOffset" placeholder="Offset (e.g. 5.5 or -8)" step="0.25">
+                </div>
+              </div>
             </div>
 
             <!-- Time & Weather -->
             <div class="form-row">
-                <div class="form-group small">
-                    <label>Descent In (mins)</label>
-                    <input type="number" id="arr_todMinutes" value="20">
+              <div class="form-group small">
+                <label for="arr_todMinutes">Descent In (mins)</label>
+                <input type="number" id="arr_todMinutes" value="20" min="1">
+              </div>
+              <div class="form-group">
+                <label>Est. Arrival (Zulu)</label>
+                <div class="duration-input-group">
+                  <input type="number" id="arr_zuluHH" placeholder="HH" min="0" max="23">
+                  <span style="font-weight:700;">:</span>
+                  <input type="number" id="arr_zuluMM" placeholder="MM" min="0" max="59">
+                  <span style="font-weight:700;">Z</span>
                 </div>
-                <div class="form-group">
-                    <label>Est. Arrival (Zulu)</label>
-                    <div style="display:flex; gap:5px; align-items:center;">
-                        <input type="number" id="arr_zuluHH" placeholder="HH" min="0" max="23">
-                        <span>:</span>
-                        <input type="number" id="arr_zuluMM" placeholder="MM" min="0" max="59">
-                        <span>Z</span>
-                    </div>
-                </div>
+              </div>
             </div>
 
             <div class="form-row">
-                <div class="form-group">
-                    <label>Weather</label>
-                    <select id="arr_weather"></select>
+              <div class="form-group">
+                <label for="arr_weather">Weather</label>
+                <select id="arr_weather"></select>
+              </div>
+              <div class="form-group small">
+                <label for="arr_temp">Temp (°C)</label>
+                <input type="number" id="arr_temp" value="29">
+                <div class="checkbox-group" style="margin-top:4px;">
+                  <input type="checkbox" id="arr_showFahrenheit">
+                  <label for="arr_showFahrenheit">Show °F</label>
                 </div>
-                <div class="form-group small">
-                    <label>Temp (°C)</label>
-                    <input type="number" id="arr_temp" value="25">
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="arr_showFahrenheit">
-                        <label for="arr_showFahrenheit" style="font-weight:normal; font-size:0.9em;">Show Fahrenheit</label>
-                    </div>
-                </div>
+              </div>
             </div>
 
             <!-- SCP Toggle -->
-            <div class="panel" style="margin-top: 10px;">
-                <div class="checkbox-group">
-                    <input type="checkbox" id="arr_scp">
-                    <label for="arr_scp"><strong>Secure Cabin Procedure (SCP)</strong> - Expect turbulence/Seat belt sign ON early</label>
-                </div>
-            </div>
-
-            <div class="button-toolbar">
-                <button class="button" onclick="generateArrival()">Generate Arrival PA</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- TAB: IRREGULARITIES -->
-    <div id="irrops" class="tab-content">
-        <div class="form-section">
             <div class="panel">
-                <div class="note">Provides factual reasons and apologies for delays/disruptions.</div>
-            </div>
-            
-            <div class="speaker-config">
-                <div class="form-group" style="flex: 1;">
-                    <label>Speaker</label>
-                    <select id="irr_speakerRole">
-                        <option value="Captain">Captain</option>
-                        <option value="Pilot">Pilot</option>
-                    </select>
-                </div>
-                <div class="form-group hidden" id="irr_speakerNameGroup" style="flex: 2;">
-                    <label>Name</label>
-                    <input type="text" id="irr_speakerName" placeholder="Name">
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>Scenario / Reason</label>
-                <select id="irr_scenario" onchange="updateIrropsFields()">
-                    <option value="">-- Select Scenario --</option>
-                    <optgroup label="Delays">
-                        <option value="late_inbound">Late arrival of inbound aircraft</option>
-                        <option value="late_boarding">Late boarding (Pax not seated)</option>
-                        <option value="congestion">Airport Congestion</option>
-                        <option value="weather_dest">Destination Weather</option>
-                        <option value="atc">ATC (Traffic/Enroute)</option>
-                        <option value="crew">Crew Requirements</option>
-                        <option value="tech_simple">Technical (Simple/Obvious)</option>
-                        <option value="tech_complex">Technical (Complex/Not obvious)</option>
-                        <option value="baggage">Offloading Bags</option>
-                    </optgroup>
-                    <optgroup label="Return to Bay (RTB) / Diversion">
-                        <option value="medical">Medical Emergency</option>
-                        <option value="lithium">Lithium Battery in Cargo</option>
-                        <option value="security">Security</option>
-                        <option value="tech_rtb">Technical (Engine/Major)</option>
-                        <option value="unruly">Unruly Passenger</option>
-                        <option value="weather_div">Deteriorating Weather (Diversion)</option>
-                        <option value="atc_closure">Airspace Closure</option>
-                    </optgroup>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Reason Text (Editable)</label>
-                <input type="text" id="irr_reasonText" placeholder="Auto-filled based on selection">
-            </div>
-
-            <div class="form-group">
-                <label>Action Taken</label>
-                <select id="irr_action" onchange="checkIrrAction()">
-                    <option value="delayed">Will be delayed for approximately...</option>
-                    <option value="return">Had to return to...</option>
-                    <option value="divert">Had to divert to...</option>
-                </select>
-            </div>
-
-            <!-- Dynamic Duration Group: Location OR Time -->
-            <div class="form-group" id="irr_durationGroup">
-                <label id="irr_durationLabel">Duration / Location</label>
-                <!-- Location Input (Text) -->
-                <input type="text" id="irr_durationLocation" placeholder="e.g. the gate" class="hidden">
-                <!-- Time Input (Number + Unit) -->
-                <div class="duration-input-group" id="irr_durationTimeGroup">
-                    <input type="number" id="irr_durationVal" placeholder="Value">
-                    <select id="irr_durationUnit">
-                        <option value="minute">Minute(s)</option>
-                        <option value="hour">Hour(s)</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>Closing/Update</label>
-                <select id="irr_closing">
-                    <option value="gate">Update once we are at the gate</option>
-                    <option value="further">Update once we have further info</option>
-                    <option value="none">Standard apology only</option>
-                </select>
+              <div class="checkbox-group">
+                <input type="checkbox" id="arr_scp">
+                <label for="arr_scp"><strong>Secure Cabin Procedure (SCP)</strong> — Expect turbulence / Seat belt sign ON early</label>
+              </div>
             </div>
 
             <div class="button-toolbar">
-                <button class="button" onclick="generateIrrops()">Generate IRROPS PA</button>
+              <button type="button" class="button" onclick="generateArrival()">Generate Arrival PA</button>
             </div>
+          </div>
         </div>
-    </div>
 
-    <!-- TAB: CREEPING DELAY -->
-    <div id="creeping" class="tab-content">
-        <div class="speaker-config">
-            <div class="form-group" style="flex: 1;">
-                <label>Speaker</label>
-                <select id="crp_speakerRole">
-                    <option value="Captain">Captain</option>
-                    <option value="Pilot">Pilot</option>
+        <!-- TAB 3: IRREGULARITIES -->
+        <div id="irrops" class="tab-content">
+          <div class="form-section">
+            <div class="panel">
+              <p class="note" style="margin:0;">Provides factual reasons and apologies for delays and disruptions.</p>
+            </div>
+
+            <div class="speaker-config">
+              <div class="form-group small">
+                <label for="irr_speakerRole">Speaker</label>
+                <select id="irr_speakerRole">
+                  <option value="Captain">Captain</option>
+                  <option value="Pilot">Pilot</option>
                 </select>
+              </div>
+              <div class="form-group hidden" id="irr_speakerNameGroup">
+                <label for="irr_speakerName">Name</label>
+                <input type="text" id="irr_speakerName" placeholder="Name">
+              </div>
             </div>
-            <div class="form-group hidden" id="crp_speakerNameGroup" style="flex: 2;">
-                <label>Name</label>
-                <input type="text" id="crp_speakerName" placeholder="Name">
-            </div>
-        </div>
 
-        <div class="panel">
-            <div class="panel-title">Creeping Delay Timeline</div>
-            <p class="note">Select the current stage of the delay.</p>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <label><input type="radio" name="creepStage" value="initial" checked onchange="generateCreep()"> Initial Delay (Technical)</label>
-                <label><input type="radio" name="creepStage" value="30" onchange="generateCreep()"> T + 30 Mins (Extended delay)</label>
-                <label><input type="radio" name="creepStage" value="60" onchange="generateCreep()"> T + 60/90/120 Mins (Remain on board)</label>
-                <label><input type="radio" name="creepStage" value="180" onchange="generateCreep()"> T + 180 Mins (US Tarmac / Disembark)</label>
-                <label><input type="radio" name="creepStage" value="cancel" onchange="generateCreep()"> Flight Cancellation</label>
-                <label><input type="radio" name="creepStage" value="resolved" onchange="generateCreep()"> Issue Resolved</label>
-            </div>
-        </div>
-
-        <div id="creep_resolvedTimeGroup" class="form-group hidden">
-            <label>Estimated Departure Time</label>
-            <input type="text" id="creep_depTime" placeholder="e.g. 10:30 AM">
-        </div>
-
-        <div class="button-toolbar">
-            <button class="button" onclick="generateCreep()">Generate Creeping Delay PA</button>
-        </div>
-    </div>
-
-    <!-- TAB: TURBULENCE -->
-    <div id="turbulence" class="tab-content">
-        <div class="speaker-config">
-            <div class="form-group" style="flex: 1;">
-                <label>Speaker</label>
-                <select id="trb_speakerRole">
-                    <option value="Captain">Captain</option>
-                    <option value="Pilot">Pilot</option>
-                </select>
-            </div>
-            <div class="form-group hidden" id="trb_speakerNameGroup" style="flex: 2;">
-                <label>Name</label>
-                <input type="text" id="trb_speakerName" placeholder="Name">
-            </div>
-        </div>
-
-        <div class="panel">
-            <div class="panel-title">Control Announcements</div>
-            <div class="button-toolbar" style="flex-direction: column;">
-                <button class="button" onclick="generateTurbulence('pa1')">PA 1: Light Turbulence (Service Continues)</button>
-                <div class="note">Use when Seat Belt sign ON but service safe to continue.</div>
-                
-                <button class="button secondary" onclick="generateTurbulence('pa2')">PA 2: Moderate Turbulence (Suspend Service)</button>
-                <div class="note">Mandatory if service unsafe. Crew to be seated.</div>
-            </div>
-        </div>
-
-        <div class="panel">
-            <div class="panel-title">Unanticipated Turbulence (Reassurance)</div>
             <div class="form-group">
-                <label>Nature of Turbulence</label>
-                <input type="text" id="turb_nature" placeholder="e.g. jet stream / storm clouds">
+              <label for="irr_scenario">Scenario / Reason</label>
+              <select id="irr_scenario" onchange="updateIrropsFields()">
+                <option value="">-- Select Scenario --</option>
+                <optgroup label="Delays">
+                  <option value="late_inbound">Late arrival of inbound aircraft</option>
+                  <option value="late_boarding">Late boarding (Pax not seated)</option>
+                  <option value="congestion">Airport Congestion</option>
+                  <option value="weather_dest">Destination Weather</option>
+                  <option value="atc">ATC (Traffic/Enroute)</option>
+                  <option value="crew">Crew Requirements</option>
+                  <option value="tech_simple">Technical (Simple/Obvious)</option>
+                  <option value="tech_complex">Technical (Complex/Not obvious)</option>
+                  <option value="baggage">Offloading Bags</option>
+                </optgroup>
+                <optgroup label="Return to Bay (RTB) / Diversion">
+                  <option value="medical">Medical Emergency</option>
+                  <option value="lithium">Lithium Battery in Cargo</option>
+                  <option value="security">Security</option>
+                  <option value="tech_rtb">Technical (Engine/Major)</option>
+                  <option value="unruly">Unruly Passenger</option>
+                  <option value="weather_div">Deteriorating Weather (Diversion)</option>
+                  <option value="atc_closure">Airspace Closure</option>
+                </optgroup>
+              </select>
             </div>
-             <div class="form-group">
+
+            <div class="form-group">
+              <label for="irr_reasonText">Reason Text (Editable)</label>
+              <input type="text" id="irr_reasonText" placeholder="Auto-filled based on selection">
+            </div>
+
+            <div class="form-group">
+              <label for="irr_action">Action Taken</label>
+              <select id="irr_action" onchange="checkIrrAction()">
+                <option value="delayed">Will be delayed for approximately...</option>
+                <option value="return">Had to return to...</option>
+                <option value="divert">Had to divert to...</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="irr_durationGroup">
+              <label id="irr_durationLabel">Duration</label>
+              <input type="text" id="irr_durationLocation" placeholder="e.g. the gate" class="hidden">
+              <div class="duration-input-group" id="irr_durationTimeGroup">
+                <input type="number" id="irr_durationVal" placeholder="Value">
+                <select id="irr_durationUnit">
+                  <option value="minute">Minute(s)</option>
+                  <option value="hour">Hour(s)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="irr_closing">Closing / Update</label>
+              <select id="irr_closing">
+                <option value="gate">Update once we are at the gate</option>
+                <option value="further">Update once we have further info</option>
+                <option value="none">Standard apology only</option>
+              </select>
+            </div>
+
+            <div class="button-toolbar">
+              <button type="button" class="button" onclick="generateIrrops()">Generate IRROPS PA</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CREEPING DELAY -->
+        <div id="creeping" class="tab-content">
+          <div class="form-section">
+            <div class="speaker-config">
+              <div class="form-group small">
+                <label for="crp_speakerRole">Speaker</label>
+                <select id="crp_speakerRole">
+                  <option value="Captain">Captain</option>
+                  <option value="Pilot">Pilot</option>
+                </select>
+              </div>
+              <div class="form-group hidden" id="crp_speakerNameGroup">
+                <label for="crp_speakerName">Name</label>
+                <input type="text" id="crp_speakerName" placeholder="Name">
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">Creeping Delay Timeline</div>
+              <p class="note" style="margin:0;">Select the current stage of the delay.</p>
+              <div class="checkbox-group"><input type="radio" id="creep_initial" name="creepStage" value="initial" checked onchange="generateCreep()"><label for="creep_initial">Initial Delay (Technical)</label></div>
+              <div class="checkbox-group"><input type="radio" id="creep_30" name="creepStage" value="30" onchange="generateCreep()"><label for="creep_30">T + 30 Mins (Extended delay)</label></div>
+              <div class="checkbox-group"><input type="radio" id="creep_60" name="creepStage" value="60" onchange="generateCreep()"><label for="creep_60">T + 60/90/120 Mins (Remain on board)</label></div>
+              <div class="checkbox-group"><input type="radio" id="creep_180" name="creepStage" value="180" onchange="generateCreep()"><label for="creep_180">T + 180 Mins (US Tarmac / Disembark)</label></div>
+              <div class="checkbox-group"><input type="radio" id="creep_cancel" name="creepStage" value="cancel" onchange="generateCreep()"><label for="creep_cancel">Flight Cancellation</label></div>
+              <div class="checkbox-group"><input type="radio" id="creep_resolved" name="creepStage" value="resolved" onchange="generateCreep()"><label for="creep_resolved">Issue Resolved</label></div>
+            </div>
+
+            <div id="creep_resolvedTimeGroup" class="form-group hidden">
+              <label for="creep_depTime">Estimated Departure Time</label>
+              <input type="text" id="creep_depTime" placeholder="e.g. 10:30 AM">
+            </div>
+
+            <div class="button-toolbar">
+              <button type="button" class="button" onclick="generateCreep()">Generate Creeping Delay PA</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: TURBULENCE -->
+        <div id="turbulence" class="tab-content">
+          <div class="form-section">
+            <div class="speaker-config">
+              <div class="form-group small">
+                <label for="trb_speakerRole">Speaker</label>
+                <select id="trb_speakerRole">
+                  <option value="Captain">Captain</option>
+                  <option value="Pilot">Pilot</option>
+                </select>
+              </div>
+              <div class="form-group hidden" id="trb_speakerNameGroup">
+                <label for="trb_speakerName">Name</label>
+                <input type="text" id="trb_speakerName" placeholder="Name">
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">Control Announcements</div>
+              <div>
+                <button type="button" class="button" style="width:100%;" onclick="generateTurbulence('pa1')">PA 1: Light Turbulence (Service Continues)</button>
+                <p class="note">Use when Seat Belt sign ON but service is safe to continue.</p>
+              </div>
+              <div>
+                <button type="button" class="button secondary" style="width:100%;" onclick="generateTurbulence('pa2')">PA 2: Moderate Turbulence (Suspend Service)</button>
+                <p class="note">Mandatory if service is unsafe. Crew to be seated.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">Unanticipated Turbulence (Reassurance)</div>
+              <div class="form-group">
+                <label for="turb_nature">Nature of Turbulence</label>
+                <input type="text" id="turb_nature" placeholder="e.g. jet stream / storm clouds">
+              </div>
+              <div class="form-group">
                 <label>Expected improvement in</label>
                 <div class="duration-input-group">
-                    <input type="number" id="turb_durationVal" placeholder="Value">
-                    <select id="turb_durationUnit">
-                        <option value="minute">Minute(s)</option>
-                        <option value="hour">Hour(s)</option>
-                    </select>
+                  <input type="number" id="turb_durationVal" placeholder="Value">
+                  <select id="turb_durationUnit">
+                    <option value="minute">Minute(s)</option>
+                    <option value="hour">Hour(s)</option>
+                  </select>
                 </div>
+              </div>
+              <div>
+                <button type="button" class="button outline" onclick="generateTurbulence('reassure')">Generate Reassurance PA</button>
+              </div>
             </div>
-            <button class="button outline" onclick="generateTurbulence('reassure')">Generate Reassurance PA</button>
+          </div>
         </div>
-    </div>
 
-    <!-- TAB: MISC -->
-    <div id="misc" class="tab-content">
-        <div class="speaker-config">
-            <div class="form-group" style="flex: 1;">
-                <label>Speaker</label>
+        <!-- TAB 6: MISC -->
+        <div id="misc" class="tab-content">
+          <div class="form-section">
+            <div class="speaker-config">
+              <div class="form-group small">
+                <label for="msc_speakerRole">Speaker</label>
                 <select id="msc_speakerRole">
-                    <option value="Captain">Captain</option>
-                    <option value="Pilot">Pilot</option>
+                  <option value="Captain">Captain</option>
+                  <option value="Pilot">Pilot</option>
                 </select>
-            </div>
-            <div class="form-group hidden" id="msc_speakerNameGroup" style="flex: 2;">
-                <label>Name</label>
+              </div>
+              <div class="form-group hidden" id="msc_speakerNameGroup">
+                <label for="msc_speakerName">Name</label>
                 <input type="text" id="msc_speakerName" placeholder="Name">
-            </div>
-        </div>
-
-        <div class="form-section">
-            <div class="panel">
-                <div class="panel-title">Go Around</div>
-                <div class="form-group">
-                    <label>Reason</label>
-                    <input type="text" id="misc_goAroundReason" placeholder="e.g. aircraft on runway / weather">
-                </div>
-                <div class="form-group">
-                    <label>Landing in</label>
-                    <div class="duration-input-group">
-                        <input type="number" id="misc_goAroundVal" placeholder="Value">
-                        <select id="misc_goAroundUnit">
-                            <option value="minute">Minute(s)</option>
-                            <option value="hour">Hour(s)</option>
-                        </select>
-                    </div>
-                </div>
-                <button class="button" onclick="generateMisc('goaround')">Generate Go Around PA</button>
+              </div>
             </div>
 
             <div class="panel">
-                <div class="panel-title">Warm Cabin</div>
-                <div class="form-group">
-                    <label>Engines start in</label>
-                    <div class="duration-input-group">
-                        <input type="number" id="misc_warmVal" placeholder="Value">
-                        <select id="misc_warmUnit">
-                            <option value="minute">Minute(s)</option>
-                            <option value="hour">Hour(s)</option>
-                        </select>
-                    </div>
+              <div class="panel-title">Go Around</div>
+              <div class="form-group">
+                <label for="misc_goAroundReason">Reason</label>
+                <input type="text" id="misc_goAroundReason" placeholder="e.g. aircraft on runway / weather">
+              </div>
+              <div class="form-group">
+                <label>Landing in</label>
+                <div class="duration-input-group">
+                  <input type="number" id="misc_goAroundVal" placeholder="Value">
+                  <select id="misc_goAroundUnit">
+                    <option value="minute">Minute(s)</option>
+                    <option value="hour">Hour(s)</option>
+                  </select>
                 </div>
-                <button class="button" onclick="generateMisc('warm')">Generate Warm Cabin PA</button>
+              </div>
+              <div>
+                <button type="button" class="button" onclick="generateMisc('goaround')">Generate Go Around PA</button>
+              </div>
             </div>
-        </div>
-    </div>
 
-    <!-- OUTPUT AREA (Shared) -->
-    <div class="output-section">
-        <!-- Live Clock Indicator -->
+            <div class="panel">
+              <div class="panel-title">Warm Cabin</div>
+              <div class="form-group">
+                <label>Engines start in</label>
+                <div class="duration-input-group">
+                  <input type="number" id="misc_warmVal" placeholder="Value">
+                  <select id="misc_warmUnit">
+                    <option value="minute">Minute(s)</option>
+                    <option value="hour">Hour(s)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <button type="button" class="button" onclick="generateMisc('warm')">Generate Warm Cabin PA</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE CLOCK & AUTO-EXPANDING ANNOUNCEMENT OUTPUT -->
+      <section class="card output-card">
         <div id="liveClockPanel" class="live-clock-panel hidden">
-            <div style="display:flex; align-items:center; gap:10px;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                <span style="font-weight:600;">Current Time in <span id="liveClockCity">Destination</span>:</span>
-                <span id="liveClockTime" style="font-family:'Courier New', monospace; font-weight:bold; font-size:1.1em;">--:--</span>
-            </div>
-            <div style="font-size:0.8em; opacity:0.8; text-align:right; max-width: 150px; line-height: 1.2;">
-                Announcement text updates automatically
-            </div>
+          <div class="clock-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Current Time in <span id="liveClockCity">Singapore</span>:</span>
+            <span id="liveClockTime" class="clock-time">--:--</span>
+          </div>
+          <span class="clock-hint">Updates text automatically</span>
         </div>
 
-        <label for="mainOutput" style="display:block; margin-bottom:10px;">Generated Announcement (Editable)</label>
-        <textarea id="mainOutput" readonly></textarea>
+        <div class="output-header">
+          <label for="mainOutput">Generated Announcement (Editable)</label>
+          <div class="font-controls" aria-label="Font size controls">
+            <button type="button" class="font-btn" id="fontDecBtn" title="Decrease font size">A-</button>
+            <span id="fontSizeDisplay" class="font-size-label">16px</span>
+            <button type="button" class="font-btn" id="fontIncBtn" title="Increase font size">A+</button>
+          </div>
+        </div>
+
+        <textarea id="mainOutput" placeholder="Your generated announcement will appear here..."></textarea>
+
         <div class="button-toolbar">
-            <button class="button secondary" id="copyButton">Copy to Clipboard</button>
+          <div class="button-group">
+            <button type="button" class="button secondary" id="copyButton">Copy to Clipboard</button>
+          </div>
+          <button type="button" class="button subtle" id="resetButton" title="Reset form to default preview">Reset Form</button>
         </div>
-    </div>
-
+      </section>
+    </main>
   </div>
 
+  <!-- Non-blocking Toast Notification -->
+  <div id="toastNotification" role="status" aria-live="polite"></div>
+
   <script>
-    // --- OFFLINE STATE MANAGEMENT ---
-    const STATE_KEY = 'sia_announcement_tool_state';
+    // =========================================================================
+    // CONSTANTS & STATE
+    // =========================================================================
+    const STATE_KEY = 'sia_announcement_tool_state_v2';
+    let currentOutputFontSize = 16;
+    let arrivalClockInterval = null;
+    let toastTimer = null;
 
-    function saveState() {
-        const state = {
-            inputs: {},
-            liveClock: null
-        };
+    // Wake Lock State
+    let wakeLockSentinel = null;
+    let fallbackAudioCtx = null;
+    let fallbackOscillator = null;
+    let fallbackActive = false;
 
-        const activeContent = document.querySelector('.tab-content.active');
-        if (activeContent) state.activeTabId = activeContent.id;
-
-        document.querySelectorAll('input, select, textarea').forEach(el => {
-            if (el.id) {
-                if (el.type === 'checkbox' || el.type === 'radio') {
-                    state.inputs[el.id] = el.checked;
-                } else {
-                    state.inputs[el.id] = el.value;
-                }
-            }
-        });
-
-        // Save live clock configuration if active
-        const clockPanel = document.getElementById('liveClockPanel');
-        if (!clockPanel.classList.contains('hidden')) {
-            state.liveClock = {
-                city: document.getElementById('liveClockCity').textContent,
-                offset: parseFloat(clockPanel.dataset.offset || 0)
-            };
-        }
-
-        localStorage.setItem(STATE_KEY, JSON.stringify(state));
-    }
-
-    function restoreState() {
-        const saved = localStorage.getItem(STATE_KEY);
-        if (!saved) return false;
-
-        try {
-            const state = JSON.parse(saved);
-            
-            // Restore inputs
-            if (state.inputs) {
-                for (const id in state.inputs) {
-                    const el = document.getElementById(id);
-                    if (el) {
-                        if (el.type === 'checkbox' || el.type === 'radio') {
-                            el.checked = state.inputs[id];
-                        } else {
-                            el.value = state.inputs[id];
-                        }
-                    }
-                }
-            }
-
-            // Restore active tab
-            if (state.activeTabId) {
-                openTab(state.activeTabId);
-            }
-
-            // Restore Live Clock
-            if (state.liveClock) {
-                startLiveDestinationClock(state.liveClock.city, state.liveClock.offset);
-            }
-            
-            // Re-apply Night Mode visually based on checked status
-            if (document.getElementById('darkModeToggle').checked) {
-                document.body.classList.add('night-mode');
-            }
-            
-            return true;
-        } catch(e) {
-            console.error("Failed to restore state", e);
-            return false;
-        }
-    }
-
-    function attachStateListeners() {
-        document.body.addEventListener('input', saveState);
-        document.body.addEventListener('change', saveState);
-        document.querySelectorAll('.tab-button').forEach(btn => {
-            btn.addEventListener('click', () => setTimeout(saveState, 50));
-        });
-    }
-
-    // --- AIRPORT DATA ---
+    // =========================================================================
+    // COMPLETE SINGAPORE AIRLINES AIRPORT DATABASE (75+ AIRPORTS)
+    // =========================================================================
     const airportData = {
-        // South East Asia
-        "WSSS": { iata: "SIN", name: "Singapore Changi Airport", announcementName: "Singapore Changi Airport", standardGmtOffset: 8, shortName: "Singapore" },
-        "WADD": { iata: "DPS", name: "Denpasar Ngurah Rai", announcementName: "Denpasar Ngurah Rai International Airport", standardGmtOffset: 8, shortName: "Denpasar" },
-        "WIDD": { iata: "KNO", name: "Medan Kualanamu", announcementName: "Medan Kualanamu International Airport", standardGmtOffset: 7, shortName: "Medan" },
-        "WMKJ": { iata: "PEN", name: "Penang", announcementName: "Penang International Airport", standardGmtOffset: 8, shortName: "Penang" },
-        "WMKK": { iata: "KUL", name: "Kuala Lumpur Intl", announcementName: "Kuala Lumpur International Airport", standardGmtOffset: 8, shortName: "Kuala Lumpur" },
-        "WBKK": { iata: "BKI", name: "Kota Kinabalu", announcementName: "Kota Kinabalu International Airport", standardGmtOffset: 8, shortName: "Kota Kinabalu" },
-        "WBGR": { iata: "KCH", name: "Kuching", announcementName: "Kuching International Airport", standardGmtOffset: 8, shortName: "Kuching" },
-        "WMKL": { iata: "LGK", name: "Langkawi", announcementName: "Langkawi International Airport", standardGmtOffset: 8, shortName: "Langkawi" },
-        "WBSB": { iata: "BWN", name: "Brunei", announcementName: "Brunei International Airport", standardGmtOffset: 8, shortName: "Bandar Seri Begawan" },
-        "VVTS": { iata: "SGN", name: "Ho Chi Minh City Tan Son Nhat", announcementName: "Ho Chi Minh City Tan Son Nhat International Airport", standardGmtOffset: 7, shortName: "Ho Chi Minh City" },
-        "VVNB": { iata: "HAN", name: "Hanoi Noi Bai", announcementName: "Hanoi Noi Bai International Airport", standardGmtOffset: 7, shortName: "Hanoi" },
-        "VTBS": { iata: "BKK", name: "Bangkok Suvarnabhumi", announcementName: "Bangkok Suvarnabhumi Airport", standardGmtOffset: 7, shortName: "Bangkok" },
-        "VTSG": { iata: "HKT", name: "Phuket", announcementName: "Phuket International Airport", standardGmtOffset: 7, shortName: "Phuket" },
-        "RPLL": { iata: "MNL", name: "Manila Ninoy Aquino", announcementName: "Manila Ninoy Aquino International Airport", standardGmtOffset: 8, shortName: "Manila" },
-        "RPVM": { iata: "CEB", name: "Cebu Mactan-Cebu", announcementName: "Cebu Mactan-Cebu International Airport", standardGmtOffset: 8, shortName: "Cebu" },
-        "VYYY": { iata: "RGN", name: "Yangon", announcementName: "Yangon International Airport", standardGmtOffset: 6.5, shortName: "Yangon" },
-        "VDPP": { iata: "PNH", name: "Phnom Penh", announcementName: "Phnom Penh International Airport", standardGmtOffset: 7, shortName: "Phnom Penh" },
-        "VDSR": { iata: "REP", name: "Siem Reap Angkor (SAI/REP)", announcementName: "Siem Reap Angkor International Airport", standardGmtOffset: 7, shortName: "Siem Reap" },
-        "WARR": { iata: "SUB", name: "Surabaya Juanda", announcementName: "Surabaya Juanda International Airport", standardGmtOffset: 7, shortName: "Surabaya" },
-        "WIII": { iata: "CGK", name: "Jakarta Soekarno-Hatta", announcementName: "Jakarta Soekarno-Hatta International Airport", standardGmtOffset: 7, shortName: "Jakarta" },
-        
-        // North East Asia
-        "RJAA": { iata: "NRT", name: "Tokyo Narita", announcementName: "Tokyo Narita International Airport", standardGmtOffset: 9, shortName: "Tokyo" },
-        "RJTT": { iata: "HND", name: "Tokyo Haneda", announcementName: "Tokyo Haneda Airport", standardGmtOffset: 9, shortName: "Tokyo" },
-        "RJBB": { iata: "KIX", name: "Osaka Kansai", announcementName: "Osaka Kansai International Airport", standardGmtOffset: 9, shortName: "Osaka" },
-        "RJFF": { iata: "FUK", name: "Fukuoka", announcementName: "Fukuoka Airport", standardGmtOffset: 9, shortName: "Fukuoka" },
-        "RJGG": { iata: "NGO", name: "Nagoya Chubu Centrair", announcementName: "Nagoya Chubu Centrair International Airport", standardGmtOffset: 9, shortName: "Nagoya" },
-        "ROAH": { iata: "OKA", name: "Naha (Okinawa)", announcementName: "Naha Airport", standardGmtOffset: 9, shortName: "Naha" },
-        "RKSI": { iata: "ICN", name: "Seoul Incheon", announcementName: "Seoul Incheon International Airport", standardGmtOffset: 9, shortName: "Seoul" },
-        "ZBAA": { iata: "PEK", name: "Beijing Capital", announcementName: "Beijing Capital International Airport", standardGmtOffset: 8, shortName: "Beijing" },
-        "ZBAD": { iata: "PKX", name: "Beijing Daxing", announcementName: "Beijing Daxing International Airport", standardGmtOffset: 8, shortName: "Beijing" },
-        "ZSPD": { iata: "PVG", name: "Shanghai Pudong", announcementName: "Shanghai Pudong International Airport", standardGmtOffset: 8, shortName: "Shanghai" },
-        "ZGGG": { iata: "CAN", name: "Guangzhou Baiyun", announcementName: "Guangzhou Baiyun International Airport", standardGmtOffset: 8, shortName: "Guangzhou" },
-        "ZGSZ": { iata: "SZX", name: "Shenzhen Bao'an", announcementName: "Shenzhen Bao'an International Airport", standardGmtOffset: 8, shortName: "Shenzhen" },
-        "ZUCK": { iata: "CKG", name: "Chongqing Jiangbei", announcementName: "Chongqing Jiangbei International Airport", standardGmtOffset: 8, shortName: "Chongqing" },
-        "ZUTF": { iata: "TFU", name: "Chengdu Tianfu", announcementName: "Chengdu Tianfu International Airport", standardGmtOffset: 8, shortName: "Chengdu" },
-        "ZSAM": { iata: "XMN", name: "Xiamen Gaoqi", announcementName: "Xiamen Gaoqi International Airport", standardGmtOffset: 8, shortName: "Xiamen" },
-        "ZGHA": { iata: "CSX", name: "Changsha Huanghua", announcementName: "Changsha Huanghua International Airport", standardGmtOffset: 8, shortName: "Changsha" },
-        "RCKH": { iata: "KHH", name: "Kaohsiung", announcementName: "Kaohsiung International Airport", standardGmtOffset: 8, shortName: "Kaohsiung" },
-        "RCTP": { iata: "TPE", name: "Taipei Taoyuan", announcementName: "Taipei Taoyuan International Airport", standardGmtOffset: 8, shortName: "Taipei" },
-        "VHHH": { iata: "HKG", name: "Hong Kong", announcementName: "Hong Kong International Airport", standardGmtOffset: 8, shortName: "Hong Kong" },
-        "VMMC": { iata: "MFM", name: "Macau", announcementName: "Macau International Airport", standardGmtOffset: 8, shortName: "Macau" },
+      // South East Asia
+      "WSSS": { iata: "SIN", name: "Singapore Changi Airport", announcementName: "Singapore Changi Airport", standardGmtOffset: 8, shortName: "Singapore" },
+      "WADD": { iata: "DPS", name: "Denpasar Ngurah Rai", announcementName: "Denpasar Ngurah Rai International Airport", standardGmtOffset: 8, shortName: "Denpasar" },
+      "WIDD": { iata: "KNO", name: "Medan Kualanamu", announcementName: "Medan Kualanamu International Airport", standardGmtOffset: 7, shortName: "Medan" },
+      "WMKJ": { iata: "PEN", name: "Penang", announcementName: "Penang International Airport", standardGmtOffset: 8, shortName: "Penang" },
+      "WMKK": { iata: "KUL", name: "Kuala Lumpur Intl", announcementName: "Kuala Lumpur International Airport", standardGmtOffset: 8, shortName: "Kuala Lumpur" },
+      "WBKK": { iata: "BKI", name: "Kota Kinabalu", announcementName: "Kota Kinabalu International Airport", standardGmtOffset: 8, shortName: "Kota Kinabalu" },
+      "WBGR": { iata: "KCH", name: "Kuching", announcementName: "Kuching International Airport", standardGmtOffset: 8, shortName: "Kuching" },
+      "WMKL": { iata: "LGK", name: "Langkawi", announcementName: "Langkawi International Airport", standardGmtOffset: 8, shortName: "Langkawi" },
+      "WBSB": { iata: "BWN", name: "Brunei", announcementName: "Brunei International Airport", standardGmtOffset: 8, shortName: "Bandar Seri Begawan" },
+      "VVTS": { iata: "SGN", name: "Ho Chi Minh City Tan Son Nhat", announcementName: "Ho Chi Minh City Tan Son Nhat International Airport", standardGmtOffset: 7, shortName: "Ho Chi Minh City" },
+      "VVNB": { iata: "HAN", name: "Hanoi Noi Bai", announcementName: "Hanoi Noi Bai International Airport", standardGmtOffset: 7, shortName: "Hanoi" },
+      "VTBS": { iata: "BKK", name: "Bangkok Suvarnabhumi", announcementName: "Bangkok Suvarnabhumi Airport", standardGmtOffset: 7, shortName: "Bangkok" },
+      "VTSG": { iata: "HKT", name: "Phuket", announcementName: "Phuket International Airport", standardGmtOffset: 7, shortName: "Phuket" },
+      "RPLL": { iata: "MNL", name: "Manila Ninoy Aquino", announcementName: "Manila Ninoy Aquino International Airport", standardGmtOffset: 8, shortName: "Manila" },
+      "RPVM": { iata: "CEB", name: "Cebu Mactan-Cebu", announcementName: "Cebu Mactan-Cebu International Airport", standardGmtOffset: 8, shortName: "Cebu" },
+      "VYYY": { iata: "RGN", name: "Yangon", announcementName: "Yangon International Airport", standardGmtOffset: 6.5, shortName: "Yangon" },
+      "VDPP": { iata: "PNH", name: "Phnom Penh", announcementName: "Phnom Penh International Airport", standardGmtOffset: 7, shortName: "Phnom Penh" },
+      "VDSR": { iata: "REP", name: "Siem Reap Angkor (SAI/REP)", announcementName: "Siem Reap Angkor International Airport", standardGmtOffset: 7, shortName: "Siem Reap" },
+      "WARR": { iata: "SUB", name: "Surabaya Juanda", announcementName: "Surabaya Juanda International Airport", standardGmtOffset: 7, shortName: "Surabaya" },
+      "WIII": { iata: "CGK", name: "Jakarta Soekarno-Hatta", announcementName: "Jakarta Soekarno-Hatta International Airport", standardGmtOffset: 7, shortName: "Jakarta" },
 
-        // South West Pacific
-        "YSSY": { iata: "SYD", name: "Sydney Kingsford Smith", announcementName: "Sydney Kingsford Smith Airport", standardGmtOffset: 10, hasDST: true, shortName: "Sydney" },
-        "YMML": { iata: "MEL", name: "Melbourne", announcementName: "Melbourne Airport", standardGmtOffset: 10, hasDST: true, shortName: "Melbourne" },
-        "YBBN": { iata: "BNE", name: "Brisbane", announcementName: "Brisbane Airport", standardGmtOffset: 10, shortName: "Brisbane" }, 
-        "YPPH": { iata: "PER", name: "Perth", announcementName: "Perth Airport", standardGmtOffset: 8, shortName: "Perth" },
-        "YPAD": { iata: "ADL", name: "Adelaide", announcementName: "Adelaide Airport", standardGmtOffset: 9.5, hasDST: true, shortName: "Adelaide" },
-        "YPDN": { iata: "DRW", name: "Darwin", announcementName: "Darwin International Airport", standardGmtOffset: 9.5, shortName: "Darwin" },
-        "YBCS": { iata: "CNS", name: "Cairns", announcementName: "Cairns Airport", standardGmtOffset: 10, shortName: "Cairns" },
-        "NZAA": { iata: "AKL", name: "Auckland", announcementName: "Auckland Airport", standardGmtOffset: 12, hasDST: true, shortName: "Auckland" },
-        "NZCH": { iata: "CHC", name: "Christchurch", announcementName: "Christchurch International Airport", standardGmtOffset: 12, hasDST: true, shortName: "Christchurch" },
+      // North East Asia
+      "RJAA": { iata: "NRT", name: "Tokyo Narita", announcementName: "Tokyo Narita International Airport", standardGmtOffset: 9, shortName: "Tokyo" },
+      "RJTT": { iata: "HND", name: "Tokyo Haneda", announcementName: "Tokyo Haneda Airport", standardGmtOffset: 9, shortName: "Tokyo" },
+      "RJBB": { iata: "KIX", name: "Osaka Kansai", announcementName: "Osaka Kansai International Airport", standardGmtOffset: 9, shortName: "Osaka" },
+      "RJFF": { iata: "FUK", name: "Fukuoka", announcementName: "Fukuoka Airport", standardGmtOffset: 9, shortName: "Fukuoka" },
+      "RJGG": { iata: "NGO", name: "Nagoya Chubu Centrair", announcementName: "Nagoya Chubu Centrair International Airport", standardGmtOffset: 9, shortName: "Nagoya" },
+      "ROAH": { iata: "OKA", name: "Naha (Okinawa)", announcementName: "Naha Airport", standardGmtOffset: 9, shortName: "Naha" },
+      "RKSI": { iata: "ICN", name: "Seoul Incheon", announcementName: "Seoul Incheon International Airport", standardGmtOffset: 9, shortName: "Seoul" },
+      "ZBAA": { iata: "PEK", name: "Beijing Capital", announcementName: "Beijing Capital International Airport", standardGmtOffset: 8, shortName: "Beijing" },
+      "ZBAD": { iata: "PKX", name: "Beijing Daxing", announcementName: "Beijing Daxing International Airport", standardGmtOffset: 8, shortName: "Beijing" },
+      "ZSPD": { iata: "PVG", name: "Shanghai Pudong", announcementName: "Shanghai Pudong International Airport", standardGmtOffset: 8, shortName: "Shanghai" },
+      "ZGGG": { iata: "CAN", name: "Guangzhou Baiyun", announcementName: "Guangzhou Baiyun International Airport", standardGmtOffset: 8, shortName: "Guangzhou" },
+      "ZGSZ": { iata: "SZX", name: "Shenzhen Bao'an", announcementName: "Shenzhen Bao'an International Airport", standardGmtOffset: 8, shortName: "Shenzhen" },
+      "ZUCK": { iata: "CKG", name: "Chongqing Jiangbei", announcementName: "Chongqing Jiangbei International Airport", standardGmtOffset: 8, shortName: "Chongqing" },
+      "ZUTF": { iata: "TFU", name: "Chengdu Tianfu", announcementName: "Chengdu Tianfu International Airport", standardGmtOffset: 8, shortName: "Chengdu" },
+      "ZSAM": { iata: "XMN", name: "Xiamen Gaoqi", announcementName: "Xiamen Gaoqi International Airport", standardGmtOffset: 8, shortName: "Xiamen" },
+      "ZGHA": { iata: "CSX", name: "Changsha Huanghua", announcementName: "Changsha Huanghua International Airport", standardGmtOffset: 8, shortName: "Changsha" },
+      "RCKH": { iata: "KHH", name: "Kaohsiung", announcementName: "Kaohsiung International Airport", standardGmtOffset: 8, shortName: "Kaohsiung" },
+      "RCTP": { iata: "TPE", name: "Taipei Taoyuan", announcementName: "Taipei Taoyuan International Airport", standardGmtOffset: 8, shortName: "Taipei" },
+      "VHHH": { iata: "HKG", name: "Hong Kong", announcementName: "Hong Kong International Airport", standardGmtOffset: 8, shortName: "Hong Kong" },
+      "VMMC": { iata: "MFM", name: "Macau", announcementName: "Macau International Airport", standardGmtOffset: 8, shortName: "Macau" },
 
-        // West Asia & Africa
-        "VIDP": { iata: "DEL", name: "Delhi Indira Gandhi", announcementName: "Delhi Indira Gandhi International Airport", standardGmtOffset: 5.5, shortName: "Delhi" },
-        "VABB": { iata: "BOM", name: "Mumbai CSIA", announcementName: "Mumbai Chhatrapati Shivaji Maharaj International Airport", standardGmtOffset: 5.5, shortName: "Mumbai" },
-        "VOBL": { iata: "BLR", name: "Bengaluru Kempegowda", announcementName: "Bengaluru Kempegowda International Airport", standardGmtOffset: 5.5, shortName: "Bengaluru" },
-        "VOMM": { iata: "MAA", name: "Chennai", announcementName: "Chennai Airport, Anna International Terminal", standardGmtOffset: 5.5, shortName: "Chennai" },
-        "VOHS": { iata: "HYD", name: "Hyderabad Rajiv Gandhi", announcementName: "Hyderabad Rajiv Gandhi International Airport", standardGmtOffset: 5.5, shortName: "Hyderabad" },
-        "VAAH": { iata: "AMD", name: "Ahmedabad", announcementName: "Ahmedabad Airport", standardGmtOffset: 5.5, shortName: "Ahmedabad" },
-        "VOCI": { iata: "COK", name: "Kochi", announcementName: "Cochin International Airport", standardGmtOffset: 5.5, shortName: "Kochi" },
-        "VECC": { iata: "CCU", name: "Kolkata", announcementName: "Kolkata Netaji Subhash Chandra Bose International Airport", standardGmtOffset: 5.5, shortName: "Kolkata" },
-        "VOGO": { iata: "GOI", name: "Goa Dabolim", announcementName: "Goa Dabolim Airport", standardGmtOffset: 5.5, shortName: "Goa" },
-        "VOTV": { iata: "TRV", name: "Thiruvananthapuram", announcementName: "Thiruvananthapuram International Airport", standardGmtOffset: 5.5, shortName: "Thiruvananthapuram" },
-        "VGHS": { iata: "DAC", name: "Dhaka Shahjalal", announcementName: "Dhaka Shahjalal International Airport", standardGmtOffset: 6, shortName: "Dhaka" },
-        "VCBI": { iata: "CMB", name: "Colombo Bandaranaike", announcementName: "Colombo Bandaranaike International Airport", standardGmtOffset: 5.5, shortName: "Colombo" },
-        "VRMM": { iata: "MLE", name: "Malé Velana", announcementName: "Malé Velana International Airport", standardGmtOffset: 5, shortName: "Malé" },
-        "VNKT": { iata: "KTM", name: "Kathmandu Tribhuvan", announcementName: "Kathmandu Tribhuvan International Airport", standardGmtOffset: 5.75, shortName: "Kathmandu" },
-        "OMDB": { iata: "DXB", name: "Dubai International", announcementName: "Dubai International Airport", standardGmtOffset: 4, shortName: "Dubai" },
-        "OTHH": { iata: "DOH", name: "Doha Hamad", announcementName: "Doha Hamad International Airport", standardGmtOffset: 3, shortName: "Doha" },
-        "FACT": { iata: "CPT", name: "Cape Town", announcementName: "Cape Town International Airport", standardGmtOffset: 2, shortName: "Cape Town" },
-        "FAOR": { iata: "JNB", name: "Johannesburg O.R. Tambo", announcementName: "Johannesburg O. R. Tambo International Airport", standardGmtOffset: 2, shortName: "Johannesburg" },
+      // South West Pacific
+      "YSSY": { iata: "SYD", name: "Sydney Kingsford Smith", announcementName: "Sydney Kingsford Smith Airport", standardGmtOffset: 10, shortName: "Sydney" },
+      "YMML": { iata: "MEL", name: "Melbourne", announcementName: "Melbourne Airport", standardGmtOffset: 10, shortName: "Melbourne" },
+      "YBBN": { iata: "BNE", name: "Brisbane", announcementName: "Brisbane Airport", standardGmtOffset: 10, shortName: "Brisbane" },
+      "YPPH": { iata: "PER", name: "Perth", announcementName: "Perth Airport", standardGmtOffset: 8, shortName: "Perth" },
+      "YPAD": { iata: "ADL", name: "Adelaide", announcementName: "Adelaide Airport", standardGmtOffset: 9.5, shortName: "Adelaide" },
+      "YPDN": { iata: "DRW", name: "Darwin", announcementName: "Darwin International Airport", standardGmtOffset: 9.5, shortName: "Darwin" },
+      "YBCS": { iata: "CNS", name: "Cairns", announcementName: "Cairns Airport", standardGmtOffset: 10, shortName: "Cairns" },
+      "NZAA": { iata: "AKL", name: "Auckland", announcementName: "Auckland Airport", standardGmtOffset: 12, shortName: "Auckland" },
+      "NZCH": { iata: "CHC", name: "Christchurch", announcementName: "Christchurch International Airport", standardGmtOffset: 12, shortName: "Christchurch" },
 
-        // Europe
-        "EGLL": { iata: "LHR", name: "London Heathrow", announcementName: "London Heathrow Airport", standardGmtOffset: 0, hasDST: true, shortName: "London" },
-        "EGKK": { iata: "LGK", name: "London Gatwick", announcementName: "London Gatwick Airport", standardGmtOffset: 0, hasDST: true, shortName: "London" },
-        "EGCC": { iata: "MAN", name: "Manchester", announcementName: "Manchester Airport", standardGmtOffset: 0, hasDST: true, shortName: "Manchester" },
-        "LFPG": { iata: "CDG", name: "Paris Charles de Gaulle", announcementName: "Paris Charles de Gaulle Airport", standardGmtOffset: 1, hasDST: true, shortName: "Paris" },
-        "EDDF": { iata: "FRA", name: "Frankfurt", announcementName: "Frankfurt Airport", standardGmtOffset: 1, hasDST: true, shortName: "Frankfurt" },
-        "EDDM": { iata: "MUC", name: "Munich", announcementName: "Munich Airport", standardGmtOffset: 1, hasDST: true, shortName: "Munich" },
-        "EHAM": { iata: "AMS", name: "Amsterdam Schiphol", announcementName: "Amsterdam Schiphol Airport", standardGmtOffset: 1, hasDST: true, shortName: "Amsterdam" },
-        "LSZH": { iata: "ZRH", name: "Zurich", announcementName: "Zurich Airport", standardGmtOffset: 1, hasDST: true, shortName: "Zurich" },
-        "EBBR": { iata: "BRU", name: "Brussels", announcementName: "Brussels Airport", standardGmtOffset: 1, hasDST: true, shortName: "Brussels" },
-        "LIMC": { iata: "MXP", name: "Milan Malpensa", announcementName: "Milan Malpensa Airport", standardGmtOffset: 1, hasDST: true, shortName: "Milan" },
-        "LIRF": { iata: "FCO", name: "Rome Fiumicino", announcementName: "Rome Fiumicino Airport", standardGmtOffset: 1, hasDST: true, shortName: "Rome" },
-        "LEMD": { iata: "MAD", name: "Madrid Barajas", announcementName: "Madrid Barajas Airport", standardGmtOffset: 1, hasDST: true, shortName: "Madrid" },
-        "LEBL": { iata: "BCN", name: "Barcelona El Prat", announcementName: "Barcelona El Prat Airport", standardGmtOffset: 1, hasDST: true, shortName: "Barcelona" },
-        "EKCH": { iata: "CPH", name: "Copenhagen", announcementName: "Copenhagen Airport", standardGmtOffset: 1, hasDST: true, shortName: "Copenhagen" },
-        "LTFM": { iata: "IST", name: "Istanbul", announcementName: "Istanbul Airport", standardGmtOffset: 3, shortName: "Istanbul" },
+      // West Asia & Africa
+      "VIDP": { iata: "DEL", name: "Delhi Indira Gandhi", announcementName: "Delhi Indira Gandhi International Airport", standardGmtOffset: 5.5, shortName: "Delhi" },
+      "VABB": { iata: "BOM", name: "Mumbai CSIA", announcementName: "Mumbai Chhatrapati Shivaji Maharaj International Airport", standardGmtOffset: 5.5, shortName: "Mumbai" },
+      "VOBL": { iata: "BLR", name: "Bengaluru Kempegowda", announcementName: "Bengaluru Kempegowda International Airport", standardGmtOffset: 5.5, shortName: "Bengaluru" },
+      "VOMM": { iata: "MAA", name: "Chennai", announcementName: "Chennai Airport, Anna International Terminal", standardGmtOffset: 5.5, shortName: "Chennai" },
+      "VOHS": { iata: "HYD", name: "Hyderabad Rajiv Gandhi", announcementName: "Hyderabad Rajiv Gandhi International Airport", standardGmtOffset: 5.5, shortName: "Hyderabad" },
+      "VAAH": { iata: "AMD", name: "Ahmedabad", announcementName: "Ahmedabad Airport", standardGmtOffset: 5.5, shortName: "Ahmedabad" },
+      "VOCI": { iata: "COK", name: "Kochi", announcementName: "Cochin International Airport", standardGmtOffset: 5.5, shortName: "Kochi" },
+      "VECC": { iata: "CCU", name: "Kolkata", announcementName: "Kolkata Netaji Subhash Chandra Bose International Airport", standardGmtOffset: 5.5, shortName: "Kolkata" },
+      "VOGO": { iata: "GOI", name: "Goa Dabolim", announcementName: "Goa Dabolim Airport", standardGmtOffset: 5.5, shortName: "Goa" },
+      "VOTV": { iata: "TRV", name: "Thiruvananthapuram", announcementName: "Thiruvananthapuram International Airport", standardGmtOffset: 5.5, shortName: "Thiruvananthapuram" },
+      "VGHS": { iata: "DAC", name: "Dhaka Shahjalal", announcementName: "Dhaka Shahjalal International Airport", standardGmtOffset: 6, shortName: "Dhaka" },
+      "VCBI": { iata: "CMB", name: "Colombo Bandaranaike", announcementName: "Colombo Bandaranaike International Airport", standardGmtOffset: 5.5, shortName: "Colombo" },
+      "VRMM": { iata: "MLE", name: "Malé Velana", announcementName: "Malé Velana International Airport", standardGmtOffset: 5, shortName: "Malé" },
+      "VNKT": { iata: "KTM", name: "Kathmandu Tribhuvan", announcementName: "Kathmandu Tribhuvan International Airport", standardGmtOffset: 5.75, shortName: "Kathmandu" },
+      "OMDB": { iata: "DXB", name: "Dubai International", announcementName: "Dubai International Airport", standardGmtOffset: 4, shortName: "Dubai" },
+      "OTHH": { iata: "DOH", name: "Doha Hamad", announcementName: "Doha Hamad International Airport", standardGmtOffset: 3, shortName: "Doha" },
+      "FACT": { iata: "CPT", name: "Cape Town", announcementName: "Cape Town International Airport", standardGmtOffset: 2, shortName: "Cape Town" },
+      "FAOR": { iata: "JNB", name: "Johannesburg O.R. Tambo", announcementName: "Johannesburg O. R. Tambo International Airport", standardGmtOffset: 2, shortName: "Johannesburg" },
 
-        // Americas
-        "KJFK": { iata: "JFK", name: "New York JFK", announcementName: "New York John F. Kennedy International Airport", standardGmtOffset: -5, hasDST: true, shortName: "New York" },
-        "KEWR": { iata: "EWR", name: "Newark Liberty", announcementName: "Newark Liberty International Airport", standardGmtOffset: -5, hasDST: true, shortName: "New York" },
-        "KLAX": { iata: "LAX", name: "Los Angeles", announcementName: "Los Angeles International Airport", standardGmtOffset: -8, hasDST: true, shortName: "Los Angeles" },
-        "KSFO": { iata: "SFO", name: "San Francisco", announcementName: "San Francisco International Airport", standardGmtOffset: -8, hasDST: true, shortName: "San Francisco" },
-        "KSEA": { iata: "SEA", name: "Seattle-Tacoma", announcementName: "Seattle-Tacoma International Airport", standardGmtOffset: -8, hasDST: true, shortName: "Seattle" },
-        "KIAH": { iata: "IAH", name: "Houston George Bush", announcementName: "Houston George Bush Intercontinental Airport", standardGmtOffset: -6, hasDST: true, shortName: "Houston" },
-        "KORD": { iata: "ORD", name: "Chicago O'Hare", announcementName: "Chicago O'Hare International Airport", standardGmtOffset: -6, hasDST: true, shortName: "Chicago" },
-        "CYYZ": { iata: "YYZ", name: "Toronto Pearson", announcementName: "Toronto Pearson International Airport", standardGmtOffset: -5, hasDST: true, shortName: "Toronto" },
-        "CYVR": { iata: "YVR", name: "Vancouver", announcementName: "Vancouver International Airport", standardGmtOffset: -8, hasDST: true, shortName: "Vancouver" }
+      // Europe
+      "EGLL": { iata: "LHR", name: "London Heathrow", announcementName: "London Heathrow Airport", standardGmtOffset: 0, shortName: "London" },
+      "EGKK": { iata: "LGW", name: "London Gatwick", announcementName: "London Gatwick Airport", standardGmtOffset: 0, shortName: "London" },
+      "EGCC": { iata: "MAN", name: "Manchester", announcementName: "Manchester Airport", standardGmtOffset: 0, shortName: "Manchester" },
+      "LFPG": { iata: "CDG", name: "Paris Charles de Gaulle", announcementName: "Paris Charles de Gaulle Airport", standardGmtOffset: 1, shortName: "Paris" },
+      "EDDF": { iata: "FRA", name: "Frankfurt", announcementName: "Frankfurt Airport", standardGmtOffset: 1, shortName: "Frankfurt" },
+      "EDDM": { iata: "MUC", name: "Munich", announcementName: "Munich Airport", standardGmtOffset: 1, shortName: "Munich" },
+      "EHAM": { iata: "AMS", name: "Amsterdam Schiphol", announcementName: "Amsterdam Schiphol Airport", standardGmtOffset: 1, shortName: "Amsterdam" },
+      "LSZH": { iata: "ZRH", name: "Zurich", announcementName: "Zurich Airport", standardGmtOffset: 1, shortName: "Zurich" },
+      "EBBR": { iata: "BRU", name: "Brussels", announcementName: "Brussels Airport", standardGmtOffset: 1, shortName: "Brussels" },
+      "LIMC": { iata: "MXP", name: "Milan Malpensa", announcementName: "Milan Malpensa Airport", standardGmtOffset: 1, shortName: "Milan" },
+      "LIRF": { iata: "FCO", name: "Rome Fiumicino", announcementName: "Rome Fiumicino Airport", standardGmtOffset: 1, shortName: "Rome" },
+      "LEMD": { iata: "MAD", name: "Madrid Barajas", announcementName: "Madrid Barajas Airport", standardGmtOffset: 1, shortName: "Madrid" },
+      "LEBL": { iata: "BCN", name: "Barcelona El Prat", announcementName: "Barcelona El Prat Airport", standardGmtOffset: 1, shortName: "Barcelona" },
+      "EKCH": { iata: "CPH", name: "Copenhagen", announcementName: "Copenhagen Airport", standardGmtOffset: 1, shortName: "Copenhagen" },
+      "LTFM": { iata: "IST", name: "Istanbul", announcementName: "Istanbul Airport", standardGmtOffset: 3, shortName: "Istanbul" },
+
+      // Americas
+      "KJFK": { iata: "JFK", name: "New York JFK", announcementName: "New York John F. Kennedy International Airport", standardGmtOffset: -5, shortName: "New York" },
+      "KEWR": { iata: "EWR", name: "Newark Liberty", announcementName: "Newark Liberty International Airport", standardGmtOffset: -5, shortName: "New York" },
+      "KLAX": { iata: "LAX", name: "Los Angeles", announcementName: "Los Angeles International Airport", standardGmtOffset: -8, shortName: "Los Angeles" },
+      "KSFO": { iata: "SFO", name: "San Francisco", announcementName: "San Francisco International Airport", standardGmtOffset: -8, shortName: "San Francisco" },
+      "KSEA": { iata: "SEA", name: "Seattle-Tacoma", announcementName: "Seattle-Tacoma International Airport", standardGmtOffset: -8, shortName: "Seattle" },
+      "KIAH": { iata: "IAH", name: "Houston George Bush", announcementName: "Houston George Bush Intercontinental Airport", standardGmtOffset: -6, shortName: "Houston" },
+      "KORD": { iata: "ORD", name: "Chicago O'Hare", announcementName: "Chicago O'Hare International Airport", standardGmtOffset: -6, shortName: "Chicago" },
+      "CYYZ": { iata: "YYZ", name: "Toronto Pearson", announcementName: "Toronto Pearson International Airport", standardGmtOffset: -5, shortName: "Toronto" },
+      "CYVR": { iata: "YVR", name: "Vancouver", announcementName: "Vancouver International Airport", standardGmtOffset: -8, shortName: "Vancouver" }
     };
 
     const weatherList = [
-        "Partly Cloudy", "Clear Sky", "Overcast", "Mist", "Fog", "Rain", "Heavy Rain", 
-        "Showers", "Thunderstorms", "Snow", "Heavy Snow"
+      "Partly Cloudy", "Clear Sky", "Overcast", "Mist", "Fog", "Rain", "Heavy Rain",
+      "Showers", "Thunderstorms", "Snow", "Heavy Snow"
     ];
 
-    let arrivalClockInterval = null;
+    const embellishedWeatherMap = {
+      "partly cloudy": "partly cloudy skies",
+      "clear sky": "clear skies",
+      "overcast": "overcast skies",
+      "mist": "misty conditions",
+      "fog": "foggy conditions",
+      "rain": "rain",
+      "heavy rain": "heavy rain",
+      "showers": "passing showers",
+      "thunderstorms": "thunderstorms",
+      "snow": "snow",
+      "heavy snow": "heavy snow"
+    };
 
-    // --- TABS LOGIC ---
-    function openTab(tabName) {
-        document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
-        document.querySelectorAll('.tab-button').forEach(tb => tb.classList.remove('active'));
-        document.getElementById(tabName).classList.add('active');
-        document.querySelector(`button[onclick="openTab('${tabName}')"]`).classList.add('active');
+    const festiveGreetingsMap = {
+      "new_year": "We would also like to wish you a very happy and prosperous New Year.",
+      "cny": "We would also like to wish all celebrating a very happy and prosperous Lunar New Year.",
+      "hari_raya": "We would also like to wish all our Muslim passengers Selamat Hari Raya Aidilfitri.",
+      "deepavali": "We would also like to wish all celebrating a very happy and joyous Deepavali.",
+      "national_day": "We would also like to wish everyone a very happy National Day.",
+      "christmas": "We would also like to wish you a very Merry Christmas and a joyous festive season.",
+      "seasons": "We would also like to extend our warmest Season's Greetings to you and your loved ones."
+    };
+
+    // =========================================================================
+    // UI UTILITIES (TOAST, AUTO-RESIZE, FONT SIZE)
+    // =========================================================================
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      toast.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
     }
 
-    // --- SHARED FUNCTIONS ---
-    function setOutput(text) {
-        const output = document.getElementById('mainOutput');
-        output.value = text;
-        output.removeAttribute('readonly'); 
-        saveState(); // Save state immediately upon generating
+    function autoResizeOutput() {
+      const el = document.getElementById('mainOutput');
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = (el.scrollHeight + 4) + 'px';
     }
 
-    function getTimeOfDay() {
-        const hr = new Date().getHours();
-        return hr < 12 ? "morning" : (hr < 18 ? "afternoon" : "evening");
+    function applyOutputFontSize(sizePx) {
+      currentOutputFontSize = Math.max(13, Math.min(26, sizePx));
+      const el = document.getElementById('mainOutput');
+      const lbl = document.getElementById('fontSizeDisplay');
+      if (el) el.style.fontSize = currentOutputFontSize + 'px';
+      if (lbl) lbl.textContent = currentOutputFontSize + 'px';
+      autoResizeOutput();
     }
 
-    function getStandardIntro(prefix, roleId, nameId) {
-        const role = document.getElementById(roleId).value;
-        const name = document.getElementById(nameId).value.trim();
-        if (role === 'Captain') {
-            return `Ladies and Gentlemen, this is your Captain.`;
-        } else {
-            return `Ladies and Gentlemen, this is your Pilot${name ? " " + name : ""}.`;
+    // =========================================================================
+    // SCREEN WAKE LOCK MANAGER (PREVENTS IPAD DIMMING / AUTO-LOCK)
+    // =========================================================================
+    function updateWakeBadge(isAwake) {
+      const badge = document.getElementById('wakeLockBadge');
+      if (!badge) return;
+      badge.textContent = isAwake ? 'Awake' : 'Standby';
+      badge.className = isAwake ? 'status-pill active' : 'status-pill inactive';
+    }
+
+    function startSilentAudioFallback() {
+      try {
+        if (fallbackActive) {
+          if (fallbackAudioCtx && fallbackAudioCtx.state === 'suspended') {
+            fallbackAudioCtx.resume();
+          }
+          updateWakeBadge(true);
+          return;
         }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        fallbackAudioCtx = new AudioCtx();
+        const gainNode = fallbackAudioCtx.createGain();
+        gainNode.gain.value = 0.0001;
+        fallbackOscillator = fallbackAudioCtx.createOscillator();
+        fallbackOscillator.frequency.value = 20;
+        fallbackOscillator.connect(gainNode);
+        gainNode.connect(fallbackAudioCtx.destination);
+        fallbackOscillator.start();
+        fallbackActive = true;
+        updateWakeBadge(true);
+      } catch (e) {
+        updateWakeBadge(false);
+      }
+    }
+
+    function stopSilentAudioFallback() {
+      try {
+        if (fallbackOscillator) {
+          fallbackOscillator.stop();
+          fallbackOscillator.disconnect();
+          fallbackOscillator = null;
+        }
+        if (fallbackAudioCtx) {
+          fallbackAudioCtx.close();
+          fallbackAudioCtx = null;
+        }
+      } catch (e) {
+        // Ignore cleanup errors
+      }
+      fallbackActive = false;
+    }
+
+    async function requestWakeLock() {
+      const toggle = document.getElementById('wakeLockToggle');
+      if (!toggle || !toggle.checked) {
+        await releaseWakeLock();
+        return;
+      }
+
+      if ('wakeLock' in navigator && navigator.wakeLock) {
+        try {
+          if (wakeLockSentinel) {
+            updateWakeBadge(true);
+            return;
+          }
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          updateWakeBadge(true);
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+            if (!document.getElementById('wakeLockToggle').checked) {
+              updateWakeBadge(false);
+            }
+          });
+          return;
+        } catch (err) {
+          startSilentAudioFallback();
+          return;
+        }
+      } else {
+        startSilentAudioFallback();
+      }
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {
+        wakeLockSentinel = null;
+      }
+      stopSilentAudioFallback();
+      updateWakeBadge(false);
+    }
+
+    // =========================================================================
+    // OFFLINE STATE MANAGEMENT
+    // =========================================================================
+    function saveState() {
+      try {
+        const state = {
+          inputs: {},
+          liveClock: null,
+          outputFontSize: currentOutputFontSize
+        };
+
+        const activeTab = document.querySelector('.tab-content.active');
+        if (activeTab) state.activeTabId = activeTab.id;
+
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+          if (el.id) {
+            if (el.type === 'checkbox' || el.type === 'radio') {
+              state.inputs[el.id] = el.checked;
+            } else {
+              state.inputs[el.id] = el.value;
+            }
+          }
+        });
+
+        const clockPanel = document.getElementById('liveClockPanel');
+        if (!clockPanel.classList.contains('hidden')) {
+          state.liveClock = {
+            city: document.getElementById('liveClockCity').textContent,
+            offset: parseFloat(clockPanel.dataset.offset || 0)
+          };
+        }
+
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function restoreState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return false;
+
+        const state = JSON.parse(raw);
+        if (state.inputs) {
+          for (const id in state.inputs) {
+            const el = document.getElementById(id);
+            if (el) {
+              if (el.type === 'checkbox' || el.type === 'radio') {
+                el.checked = state.inputs[id];
+              } else {
+                el.value = state.inputs[id];
+              }
+            }
+          }
+        }
+
+        if (state.activeTabId) openTab(state.activeTabId);
+        if (state.liveClock) startLiveDestinationClock(state.liveClock.city, state.liveClock.offset);
+        if (state.outputFontSize) applyOutputFontSize(state.outputFontSize);
+        if (document.getElementById('darkModeToggle').checked) {
+          document.body.classList.add('night-mode');
+        }
+        return true;
+      } catch (e) {
+        console.error('Failed to restore state:', e);
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & SHARED HELPERS
+    // =========================================================================
+    function openTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      document.querySelectorAll('.tab-button').forEach(tb => tb.classList.remove('active'));
+
+      const tab = document.getElementById(tabName);
+      if (tab) tab.classList.add('active');
+
+      const btn = document.querySelector(`.tab-button[data-tab="${tabName}"]`);
+      if (btn) btn.classList.add('active');
+
+      setTimeout(autoResizeOutput, 20);
+    }
+
+    function setOutput(text) {
+      const el = document.getElementById('mainOutput');
+      el.value = text;
+      autoResizeOutput();
+      saveState();
+    }
+
+    function getTimeOfDay(hour24 = null) {
+      const hr = hour24 !== null ? hour24 : new Date().getHours();
+      return hr < 12 ? "morning" : (hr < 18 ? "afternoon" : "evening");
+    }
+
+    function getStandardIntro(roleId, nameId) {
+      const role = document.getElementById(roleId).value;
+      const name = document.getElementById(nameId).value.trim();
+      if (role === 'Captain') return `Ladies and Gentlemen, this is your Captain.`;
+      return `Ladies and Gentlemen, this is your Pilot${name ? " " + name : ""}.`;
     }
 
     function formatDuration(valId, unitId) {
-        const val = document.getElementById(valId).value.trim();
-        const unit = document.getElementById(unitId).value;
-        if (!val) return "(Time)";
-        const num = parseInt(val);
-        let u = unit;
-        if (num !== 1) u += "s"; // Pluralize
-        return `${val} ${u}`;
+      const val = document.getElementById(valId).value.trim();
+      const unit = document.getElementById(unitId).value;
+      if (!val) return "(Time)";
+      const num = parseInt(val, 10);
+      return `${val} ${unit}${num !== 1 ? 's' : ''}`;
     }
 
-    function escapeRegExp(string) {
-        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); 
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
-    
-    // --- LIVE CLOCK LOGIC ---
+
+    function getArticleForNumber(num) {
+      return (num === 8 || num === 11 || num === 18) ? "an" : "a";
+    }
+
+    function cleanCaptainName(raw) {
+      return raw.trim().replace(/^captain\s+/i, '');
+    }
+
+    function getFestiveGreeting(selectId, customId) {
+      const key = document.getElementById(selectId).value;
+      if (key === 'none') return "";
+      if (key === 'custom') return document.getElementById(customId).value.trim();
+      return festiveGreetingsMap[key] || "";
+    }
+
+    // =========================================================================
+    // LIVE DESTINATION CLOCK
+    // =========================================================================
     function startLiveDestinationClock(cityName, gmtOffset) {
-        const displayPanel = document.getElementById('liveClockPanel');
-        const displayCity = document.getElementById('liveClockCity');
-        const displayTime = document.getElementById('liveClockTime');
-        const textArea = document.getElementById('mainOutput');
+      const panel = document.getElementById('liveClockPanel');
+      const cityEl = document.getElementById('liveClockCity');
+      const timeEl = document.getElementById('liveClockTime');
+      const textArea = document.getElementById('mainOutput');
 
-        // Store configuration for state recovery
-        displayPanel.dataset.offset = gmtOffset;
+      panel.dataset.offset = gmtOffset;
+      panel.classList.remove('hidden');
+      cityEl.textContent = cityName;
 
-        // Show panel
-        displayPanel.classList.remove('hidden');
-        displayCity.textContent = cityName;
+      if (arrivalClockInterval) clearInterval(arrivalClockInterval);
 
-        // Clear existing interval
-        if (arrivalClockInterval) clearInterval(arrivalClockInterval);
+      const updateTick = () => {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const destTime = new Date(utc + (3600000 * gmtOffset));
 
-        // Define Update Function
-        const updateTick = () => {
-            const now = new Date();
-            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-            const destTime = new Date(utc + (3600000 * gmtOffset));
-            
-            let hh = destTime.getHours();
-            let mm = destTime.getMinutes();
-            let p = hh < 12 ? "AM" : "PM";
-            let h12 = hh % 12; 
-            if (h12 === 0) h12 = 12;
-            const timeStr = `${h12}:${mm.toString().padStart(2, '0')} ${p}`;
+        const hh = destTime.getHours();
+        const mm = destTime.getMinutes();
+        const p = hh < 12 ? "AM" : "PM";
+        let h12 = hh % 12;
+        if (h12 === 0) h12 = 12;
+        const timeStr = `${h12}:${mm.toString().padStart(2, '0')} ${p}`;
 
-            displayTime.textContent = timeStr;
+        timeEl.textContent = timeStr;
 
-            const content = textArea.value;
-            const citySafe = escapeRegExp(cityName);
-            const regex = new RegExp(`(Local time in ${citySafe} is )(\\d{1,2}:\\d{2} [AP]M)`);
-            const match = content.match(regex);
-            
-            if (match && match[2] !== timeStr) {
-                const startPos = textArea.selectionStart;
-                const endPos = textArea.selectionEnd;
-                const oldScroll = textArea.scrollTop;
+        const content = textArea.value;
+        const citySafe = escapeRegExp(cityName);
+        const regex = new RegExp(`((?:Local time in |the current time in )${citySafe} is )(\\d{1,2}:\\d{2} [AP]M)`, 'i');
+        const match = content.match(regex);
 
-                const newContent = content.replace(regex, `$1${timeStr}`);
-                textArea.value = newContent;
-
-                textArea.setSelectionRange(startPos, endPos);
-                textArea.scrollTop = oldScroll;
-                
-                // Do not trigger full saveState here to avoid infinite disk writes every minute
-                // Instead, saveState happens on manual edits
-            }
-        };
-
-        updateTick();
-        arrivalClockInterval = setInterval(updateTick, 1000);
-    }
-    
-    // --- UI HELPER FOR SPEAKER TOGGLE ---
-    function setupSpeakerToggle(roleSelectId, nameGroupContainerId, nameLabelId = null) {
-        const roleSel = document.getElementById(roleSelectId);
-        if(!roleSel) return;
-        
-        const handler = () => {
-            const role = roleSel.value;
-            const container = document.getElementById(nameGroupContainerId);
-            if(container) {
-                if(role === 'Captain') container.classList.add('hidden');
-                else container.classList.remove('hidden');
-            }
-            if(nameLabelId) {
-                const lbl = document.getElementById(nameLabelId);
-                if(lbl) {
-                    lbl.textContent = role === 'Captain' ? 'Pilot Name' : "Pilot's Name";
-                }
-                if(roleSelectId === 'arr_speakerRole') {
-                    const captGroup = document.getElementById('arr_captainNameGroup');
-                    if(role === 'Captain') captGroup.classList.add('hidden');
-                    else captGroup.classList.remove('hidden');
-                }
-            }
-        };
-        roleSel.addEventListener('change', handler);
-        handler();
-    }
-
-    // --- WELCOME TAB ---
-    function toggleUSWelcome() {
-        // Logic handled in generation
-    }
-
-    function generateWelcome() {
-        if(arrivalClockInterval) { clearInterval(arrivalClockInterval); document.getElementById('liveClockPanel').classList.add('hidden'); }
-
-        const role = document.getElementById('welc_speakerRole').value;
-        const captain = document.getElementById('welc_captainName').value.trim() || "(Name)";
-        const assist = document.getElementById('welc_assistPilot').value.trim() || "(Names)";
-        const flight = document.getElementById('welc_flightNo').value.trim() || "(Flight No)";
-        const dest = document.getElementById('welc_destination').value.trim() || "(Destination)";
-        
-        const hr = document.getElementById('welc_flightHours').value;
-        const min = document.getElementById('welc_flightMinutes').value;
-        let timeStr = "";
-        if(hr) timeStr += `${hr} hour${hr != 1 ? 's' : ''}`;
-        if(min) {
-            if(timeStr) timeStr += " and ";
-            timeStr += `${min} minute${min != 1 ? 's' : ''}`;
+        if (match && match[2] !== timeStr) {
+          const startPos = textArea.selectionStart;
+          const endPos = textArea.selectionEnd;
+          textArea.value = content.replace(regex, `$1${timeStr}`);
+          textArea.setSelectionRange(startPos, endPos);
+          autoResizeOutput();
         }
-        if(!timeStr) timeStr = "(Time)";
+      };
 
-        const cic = document.getElementById('welc_cicName').value.trim() || "(Name)";
-        const hasIFE = document.getElementById('welc_hasIFE').checked;
-        const isUS = document.getElementById('welc_isUS').checked;
+      updateTick();
+      arrivalClockInterval = setInterval(updateTick, 1000);
+    }
 
-        let intro;
-        let assistText;
+    function stopLiveClock() {
+      if (arrivalClockInterval) {
+        clearInterval(arrivalClockInterval);
+        arrivalClockInterval = null;
+      }
+      document.getElementById('liveClockPanel').classList.add('hidden');
+    }
 
-        if (role === 'Captain') {
-            intro = `Good ${getTimeOfDay()}, Ladies and Gentlemen. This is your Captain, ${captain}.`;
-            assistText = `Assisting me on the flight deck is/are ${assist}.`;
+    // =========================================================================
+    // SPEAKER & SIN WELCOME STATUS HELPERS
+    // =========================================================================
+    function setupSpeakerToggle(roleId, nameGroupId) {
+      const roleSel = document.getElementById(roleId);
+      if (!roleSel) return;
+      const update = () => {
+        const grp = document.getElementById(nameGroupId);
+        if (grp) grp.classList.toggle('hidden', roleSel.value === 'Captain');
+      };
+      roleSel.addEventListener('change', update);
+      update();
+    }
+
+    function updateArrivalSpeakerFields() {
+      const role = document.getElementById('arr_speakerRole').value;
+      const isEmbellished = document.getElementById('arr_embellished').checked;
+      const pilotGroup = document.getElementById('arr_pilotNameGroup');
+      const captGroup = document.getElementById('arr_captainNameGroup');
+      const captLabel = document.getElementById('arr_captainNameLabel');
+
+      if (role === 'Pilot') {
+        captGroup.classList.remove('hidden');
+        captLabel.textContent = "Captain's Name (for Closing)";
+        pilotGroup.classList.toggle('hidden', !isEmbellished);
+      } else {
+        pilotGroup.classList.add('hidden');
+        if (isEmbellished) {
+          captGroup.classList.remove('hidden');
+          captLabel.textContent = "Captain's Name (Optional)";
         } else {
-            intro = `Good ${getTimeOfDay()}, Ladies and Gentlemen. This is your Pilot ${assist}, welcoming you on behalf of Captain ${captain}.`;
-            assistText = `Our flight time today will be ${timeStr}.`; 
+          captGroup.classList.add('hidden');
         }
-
-        let txt = `${intro}\n\n`;
-        if (role === 'Captain') {
-            txt += `On behalf of my crew, I would like to welcome all of you on board flight SQ ${flight} to ${dest}.\n`;
-            txt += `${assistText} Our flight time today will be ${timeStr}.\n\n`;
-        } else {
-            txt += `On behalf of the Captain and crew, I would like to welcome all of you on board flight SQ ${flight} to ${dest}.\n`;
-            txt += `${assistText}\n\n`;
-        }
-        
-        txt += `Under the care of your Cabin Crew-In-Charge ${cic}, our cabin crew will make sure you are well looked after during the flight.\n\n`;
-        txt += `For your safety, please ensure that your seat belt is fastened while seated at all times.\n\n`;
-
-        if (hasIFE) {
-            txt += `We will be departing shortly. You can track the progress of our flight via the Flight Path programme on your inflight-entertainment system.\n\n`;
-        } else {
-            txt += `We will be departing shortly, and I will provide more information on the progress of our flight later.\n\n`;
-        }
-
-        if (isUS) {
-            txt += `For security reasons mandated by the US authorities, we kindly request the cooperation of all passengers not to congregate in any area of the cabin. We thank you for your cooperation and understanding on this matter.\n\n`;
-        }
-
-        txt += `Have a pleasant flight and thank you for choosing Singapore Airlines.`;
-        setOutput(txt);
+      }
     }
 
-    // --- ARRIVAL TAB ---
+    function updateSinWelcomeStatus() {
+      const arrivalCode = document.getElementById('arr_arrivalAirport').value;
+      const row = document.getElementById('arr_welcomeHomeRow');
+      const toggle = document.getElementById('arr_welcomeHomeToggle');
+      const badge = document.getElementById('arr_sinStatusBadge');
+      const note = document.getElementById('arr_sinStatusNote');
+
+      if (arrivalCode === 'WSSS') {
+        toggle.disabled = false;
+        row.classList.remove('disabled-option');
+        badge.textContent = 'Active (SIN)';
+        badge.className = 'status-pill active';
+        note.textContent = 'Applies to Singapore (WSSS) arrivals — includes visitors and welcome home.';
+      } else {
+        toggle.disabled = true;
+        row.classList.add('disabled-option');
+        badge.textContent = 'Inactive (Non-SIN)';
+        badge.className = 'status-pill inactive';
+        note.textContent = 'Only applies when arriving into Singapore (WSSS). Omitted for non-Singapore destinations.';
+      }
+    }
+
+    // =========================================================================
+    // POPULATE DROPDOWNS
+    // =========================================================================
     function populateData() {
-        const os = document.getElementById('arr_originAirport');
-        const as = document.getElementById('arr_arrivalAirport');
-        const ws = document.getElementById('arr_weather');
-        
-        let html = '<option value="">Select Airport</option>';
-        Object.keys(airportData).sort((a,b) => (airportData[a].announcementName || airportData[a].name).localeCompare(airportData[b].announcementName || airportData[b].name)).forEach(code => {
-            const disp = airportData[code].announcementName || airportData[code].name;
-            html += `<option value="${code}">${disp} (${code})</option>`;
-        });
-        os.innerHTML = html;
-        as.innerHTML = html;
+      const os = document.getElementById('arr_originAirport');
+      const as = document.getElementById('arr_arrivalAirport');
+      const ws = document.getElementById('arr_weather');
 
-        let wHtml = '';
-        weatherList.forEach(w => wHtml += `<option value="${w}">${w}</option>`);
-        ws.innerHTML = wHtml;
+      let html = '<option value="">Select Airport</option>';
+      Object.keys(airportData)
+        .sort((a, b) => (airportData[a].announcementName || airportData[a].name).localeCompare(airportData[b].announcementName || airportData[b].name))
+        .forEach(code => {
+          const disp = airportData[code].announcementName || airportData[code].name;
+          html += `<option value="${code}">${disp} (${code})</option>`;
+        });
+
+      os.innerHTML = html;
+      as.innerHTML = html;
+
+      let wHtml = '';
+      weatherList.forEach(w => {
+        wHtml += `<option value="${w}">${w}</option>`;
+      });
+      ws.innerHTML = wHtml;
     }
 
     function calculateLocalTime(zuluHH, zuluMM, offset) {
-        if (zuluHH === "" || zuluMM === "") return null;
-        let utcMins = parseInt(zuluHH) * 60 + parseInt(zuluMM);
-        let localMins = utcMins + (offset * 60);
-        while (localMins < 0) localMins += 1440;
-        localMins = localMins % 1440;
-        
-        let hh = Math.floor(localMins / 60);
-        let mm = Math.floor(localMins % 60);
-        
-        let period = hh < 12 ? "AM" : "PM";
-        let h12 = hh % 12;
-        if (h12 === 0) h12 = 12;
-        let mmStr = mm.toString().padStart(2, '0');
-        
-        return {
-            str: `${h12}:${mmStr} ${period}`,
-            hour24: hh
-        };
+      if (zuluHH === "" || zuluMM === "") return null;
+      const utcMins = parseInt(zuluHH, 10) * 60 + parseInt(zuluMM, 10);
+      let localMins = utcMins + (offset * 60);
+      while (localMins < 0) localMins += 1440;
+      localMins = localMins % 1440;
+
+      const hh = Math.floor(localMins / 60);
+      const mm = Math.floor(localMins % 60);
+      const period = hh < 12 ? "AM" : "PM";
+      let h12 = hh % 12;
+      if (h12 === 0) h12 = 12;
+
+      return {
+        str: `${h12}:${mm.toString().padStart(2, '0')} ${period}`,
+        hour24: hh
+      };
     }
 
+    // =========================================================================
+    // GENERATOR 1: WELCOME PA
+    // =========================================================================
+    function generateWelcome() {
+      stopLiveClock();
+
+      const role = document.getElementById('welc_speakerRole').value;
+      const captain = cleanCaptainName(document.getElementById('welc_captainName').value) || "(Name)";
+      const assist = document.getElementById('welc_assistPilot').value.trim() || "(Names)";
+      const flight = document.getElementById('welc_flightNo').value.trim() || "(Flight No)";
+      const dest = document.getElementById('welc_destination').value.trim() || "(Destination)";
+      const isEmbellished = document.getElementById('welc_embellished').checked;
+      const cic = document.getElementById('welc_cicName').value.trim() || "(Name)";
+      const hasIFE = document.getElementById('welc_hasIFE').checked;
+      const isUS = document.getElementById('welc_isUS').checked;
+
+      const hr = document.getElementById('welc_flightHours').value;
+      const min = document.getElementById('welc_flightMinutes').value;
+      let timeStr = "";
+      if (hr) timeStr += `${hr} hour${hr != 1 ? 's' : ''}`;
+      if (min) {
+        if (timeStr) timeStr += " and ";
+        timeStr += `${min} minute${min != 1 ? 's' : ''}`;
+      }
+      if (!timeStr) timeStr = "(Time)";
+
+      const tod = getTimeOfDay();
+      const greeting = isEmbellished
+        ? `A very good ${tod}, Ladies and Gentlemen.`
+        : `Good ${tod}, Ladies and Gentlemen.`;
+
+      const intro = role === 'Captain'
+        ? `${greeting} This is your Captain, ${captain}.`
+        : `${greeting} This is your Pilot ${assist}, welcoming you on behalf of Captain ${captain}.`;
+
+      const paragraphs = [intro];
+
+      if (role === 'Captain') {
+        paragraphs.push(`On behalf of my crew, I would like to welcome all of you on board flight SQ ${flight} to ${dest}.\nAssisting me on the flight deck is/are ${assist}. Our flight time today will be ${timeStr}.`);
+      } else {
+        paragraphs.push(`On behalf of the Captain and crew, I would like to welcome all of you on board flight SQ ${flight} to ${dest}.\nOur flight time today will be ${timeStr}.`);
+      }
+
+      paragraphs.push(`Under the care of your Cabin Crew-In-Charge ${cic}, our cabin crew will make sure you are well looked after during the flight.`);
+      paragraphs.push(`For your safety, please ensure that your seat belt is fastened while seated at all times.`);
+
+      if (hasIFE) {
+        paragraphs.push(`We will be departing shortly. You can track the progress of our flight via the Flight Path programme on your inflight-entertainment system.`);
+      } else {
+        paragraphs.push(`We will be departing shortly, and I will provide more information on the progress of our flight later.`);
+      }
+
+      if (isUS) {
+        paragraphs.push(`For security reasons mandated by the US authorities, we kindly request the cooperation of all passengers not to congregate in any area of the cabin. We thank you for your cooperation and understanding on this matter.`);
+      }
+
+      const festive = getFestiveGreeting('welc_festive', 'welc_festiveCustom');
+      if (festive) paragraphs.push(festive);
+
+      if (isEmbellished) {
+        paragraphs.push(`Sit back, relax, and enjoy the flight. Once again, thank you for flying with Singapore Airlines.`);
+      } else {
+        paragraphs.push(`Have a pleasant flight and thank you for choosing Singapore Airlines.`);
+      }
+
+      setOutput(paragraphs.join('\n\n'));
+    }
+
+    // =========================================================================
+    // GENERATOR 2: ARRIVAL PA
+    // =========================================================================
     function generateArrival() {
-        const role = document.getElementById('arr_speakerRole').value;
-        const captainName = document.getElementById('arr_captainName').value.trim();
-        const originCode = document.getElementById('arr_originAirport').value;
-        const arrivalCode = document.getElementById('arr_arrivalAirport').value;
-        
-        const manualOffsetActive = document.getElementById('arr_manualOffsetToggle').checked;
-        const manualOffsetVal = document.getElementById('arr_manualOffset').value;
+      const role = document.getElementById('arr_speakerRole').value;
+      const pilotName = document.getElementById('arr_pilotName').value.trim();
+      const captainName = cleanCaptainName(document.getElementById('arr_captainName').value);
+      const originCode = document.getElementById('arr_originAirport').value;
+      const arrivalCode = document.getElementById('arr_arrivalAirport').value;
 
-        const tod = document.getElementById('arr_todMinutes').value;
-        const zHH = document.getElementById('arr_zuluHH').value;
-        const zMM = document.getElementById('arr_zuluMM').value;
-        const weather = document.getElementById('arr_weather').value.toLowerCase();
-        const temp = document.getElementById('arr_temp').value;
-        const showFahrenheit = document.getElementById('arr_showFahrenheit').checked;
-        const isSCP = document.getElementById('arr_scp').checked;
+      if (!originCode || !arrivalCode) {
+        showToast("Please select both Origin and Arrival airports.");
+        return;
+      }
 
-        if (!originCode || !arrivalCode) { alert("Please select origin and arrival airports."); return; }
-        
-        const originData = airportData[originCode];
-        const arrivalData = airportData[arrivalCode];
-        
-        let arrivalOffset = arrivalData.standardGmtOffset;
-        if (manualOffsetActive && manualOffsetVal !== "") {
-            arrivalOffset = parseFloat(manualOffsetVal);
-        }
+      const isEmbellished = document.getElementById('arr_embellished').checked;
+      const includeWelcomeHome = document.getElementById('arr_welcomeHomeToggle').checked;
+      const includeDelay = document.getElementById('arr_delayToggle').checked;
+      const delayReason = document.getElementById('arr_delayReason').value.trim();
 
-        let originOffset = originData.standardGmtOffset;
-        const originManualToggle = document.getElementById('arr_originManualOffsetToggle').checked;
-        const originManualVal = document.getElementById('arr_originManualOffset').value;
-        if (originManualToggle && originManualVal !== "") {
-            originOffset = parseFloat(originManualVal);
-        }
+      const tod = document.getElementById('arr_todMinutes').value || "(Minutes)";
+      const zHH = document.getElementById('arr_zuluHH').value;
+      const zMM = document.getElementById('arr_zuluMM').value;
+      const weather = document.getElementById('arr_weather').value.toLowerCase();
+      const temp = document.getElementById('arr_temp').value;
+      const showFahrenheit = document.getElementById('arr_showFahrenheit').checked;
+      const isSCP = document.getElementById('arr_scp').checked;
 
-        const etaObj = calculateLocalTime(zHH, zMM, arrivalOffset);
-        const etaStr = etaObj ? etaObj.str : "(Time)";
-        
-        const diff = arrivalOffset - originOffset;
+      const originData = airportData[originCode];
+      const arrivalData = airportData[arrivalCode];
+
+      let arrivalOffset = arrivalData.standardGmtOffset;
+      if (document.getElementById('arr_manualOffsetToggle').checked && document.getElementById('arr_manualOffset').value !== "") {
+        arrivalOffset = parseFloat(document.getElementById('arr_manualOffset').value);
+      }
+
+      let originOffset = originData.standardGmtOffset;
+      if (document.getElementById('arr_originManualOffsetToggle').checked && document.getElementById('arr_originManualOffset').value !== "") {
+        originOffset = parseFloat(document.getElementById('arr_originManualOffset').value);
+      }
+
+      const etaObj = calculateLocalTime(zHH, zMM, arrivalOffset);
+      const etaStr = etaObj ? etaObj.str : "(Time)";
+
+      const diff = arrivalOffset - originOffset;
+      const absDiffMins = Math.round(Math.abs(diff) * 60);
+      const diffHours = Math.floor(absDiffMins / 60);
+      const diffMins = absDiffMins % 60;
+
+      const originCity = originData.shortName || originData.name;
+      const destCity = arrivalData.shortName || arrivalData.name;
+      const arrivalFullName = arrivalData.announcementName || arrivalData.name;
+
+      // Current local time at destination
+      const now = new Date();
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const destNow = new Date(utc + (3600000 * arrivalOffset));
+      const destHH = destNow.getHours();
+      const destMM = destNow.getMinutes();
+      const period = destHH < 12 ? "AM" : "PM";
+      let h12 = destHH % 12;
+      if (h12 === 0) h12 = 12;
+      const curTimeStr = `${h12}:${destMM.toString().padStart(2, '0')} ${period}`;
+
+      // Start live destination clock only when there is a time difference
+      if (absDiffMins === 0) {
+        stopLiveClock();
+      } else {
+        startLiveDestinationClock(destCity, arrivalOffset);
+      }
+
+      // Temperature string
+      let tempStr = `${temp} degrees Celsius`;
+      if (showFahrenheit && temp !== "") {
+        const f = Math.round((parseInt(temp, 10) * 9 / 5) + 32);
+        tempStr += `, which is ${f} degrees Fahrenheit`;
+      }
+
+      // Day or evening for closing
+      const refHour = (etaObj && etaObj.hour24 !== undefined) ? etaObj.hour24 : destHH;
+      const dayOrEvening = (refHour >= 18 || refHour < 5) ? "evening" : "day";
+
+      // Classic Descent & ETA line (IDENTICAL in both Standard and Embellished modes)
+      const descentText = `We hope you have enjoyed your flight with us so far as we will be commencing our descent into ${arrivalFullName} in approximately ${tod} minutes. Our estimated time of arrival is ${etaStr} local time subject to air traffic control instructions.`;
+
+      // Exact Standard SCP Text (IDENTICAL in both Standard and Embellished modes)
+      const scpVerbatim = `Due to possible turbulence along our arrival path, the seat belt sign will be switched ON earlier. Passengers who wish to use the lavatories may do so now. Thank you for your cooperation.`;
+
+      const paragraphs = [];
+
+      if (!isEmbellished) {
+        // --- STANDARD ANNOUNCEMENT ---
+        const intro = role === 'Captain'
+          ? `Ladies and Gentlemen, this is your Captain.`
+          : `Ladies and Gentlemen, this is your Pilot.`;
+        paragraphs.push(intro);
+        paragraphs.push(descentText);
+
         let timeDiffText = "";
-        
-        const originCity = originData.shortName || originData.name;
-        const destCity = arrivalData.shortName || arrivalData.name;
-        
-        let now = new Date();
-        let utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-        let nd = new Date(utc + (3600000 * arrivalOffset));
-        let destHH = nd.getHours();
-        let destMM = nd.getMinutes();
-        let p = destHH < 12 ? "AM" : "PM";
-        let h12 = destHH % 12; if(h12===0)h12=12;
-        let curTimeStr = `${h12}:${destMM.toString().padStart(2,'0')} ${p}`;
-        
-        if (diff === 0) {
-            timeDiffText = `There is no time difference between ${originCity} and ${destCity}.`;
-            startLiveDestinationClock(arrivalData.shortName, arrivalOffset);
+        if (absDiffMins === 0) {
+          timeDiffText = `There is no time difference between ${originCity} and ${destCity}.`;
         } else {
-            startLiveDestinationClock(arrivalData.shortName, arrivalOffset);
-            
-            const diffHours = Math.abs(Math.floor(diff));
-            const diffMins = Math.abs((diff % 1) * 60);
-            let diffStr = `${diffHours} hour${diffHours !== 1 ? 's' : ''}`;
-            if (diffMins > 0) diffStr += ` and ${diffMins} minute${diffMins !== 1 ? 's' : ''}`;
-            
-            const relation = diff > 0 ? "ahead of" : "behind";
-            timeDiffText = `There is a ${diffStr} time difference between ${originCity} and ${destCity}. Local time in ${arrivalData.shortName} is ${curTimeStr}.`;
+          const parts = [];
+          if (diffHours > 0) parts.push(`${diffHours} hour${diffHours !== 1 ? 's' : ''}`);
+          if (diffMins > 0) parts.push(`${diffMins} minute${diffMins !== 1 ? 's' : ''}`);
+          const article = diffHours > 0 ? getArticleForNumber(diffHours) : getArticleForNumber(diffMins);
+          timeDiffText = `There is ${article} ${parts.join(' and ')} time difference between ${originCity} and ${destCity}. Local time in ${destCity} is ${curTimeStr}.`;
         }
+        paragraphs.push(timeDiffText);
+        paragraphs.push(`The current weather at destination is ${weather} with a ground temperature of ${tempStr}.`);
 
-        let tempStr = `${temp} degrees Celsius`;
-        if (showFahrenheit && temp) {
-            const f = Math.round((parseInt(temp) * 9/5) + 32);
-            tempStr += `, which is ${f} degrees Fahrenheit`;
-        }
+        if (isSCP) paragraphs.push(scpVerbatim);
 
-        let intro = "";
-        if (role === 'Captain') {
-            intro = `Ladies and Gentlemen, this is your Captain.`;
-        } else {
-            intro = `Ladies and Gentlemen, this is your Pilot.`;
-        }
+        const closing = role === 'Captain'
+          ? `On behalf of my crew, we would like to wish you a pleasant ${dayOrEvening} ahead. Once again, thank you for flying with Singapore Airlines.`
+          : `On behalf of Captain ${captainName || "(Name)"} and the crew, we would like to wish you a pleasant ${dayOrEvening} ahead. Once again, thank you for flying with Singapore Airlines.`;
+        paragraphs.push(closing);
 
-        const arrivalFullName = arrivalData.announcementName || arrivalData.name;
-        const descentText = `We hope you have enjoyed your flight with us so far as we will be commencing our descent into ${arrivalFullName} in approximately ${tod} minutes. Our estimated time of arrival is ${etaStr} local time subject to air traffic control instructions.`;
+        const cabinCmd = isSCP
+          ? `Cabin Crew, secure the cabin for landing.`
+          : `Cabin Crew, prepare the cabin for arrival.`;
+        paragraphs.push(cabinCmd);
 
-        let dayOrEvening = "day";
-        if (etaObj && etaObj.hour24 !== undefined) {
-            if (etaObj.hour24 >= 18 || etaObj.hour24 < 5) {
-                dayOrEvening = "evening";
-            }
-        }
-        
-        let closingText = "";
-        if (role === 'Captain') {
-            closingText = `On behalf of my crew, we would like to wish you a pleasant ${dayOrEvening} ahead. Once again, thank you for flying with Singapore Airlines.`;
-        } else {
-            closingText = `On behalf of Captain ${captainName || "(Name)"} and the crew, we would like to wish you a pleasant ${dayOrEvening} ahead. Once again, thank you for flying with Singapore Airlines.`;
-        }
+        setOutput(paragraphs.join('\n\n'));
+        return;
+      }
 
-        let scpText = "";
-        if (isSCP) {
-            scpText = `\n\nDue to possible turbulence along our arrival path, the seat belt sign will be switched ON earlier. Passengers who wish to use the lavatories may do so now. Thank you for your cooperation.`;
-        }
+      // --- EMBELLISHED ANNOUNCEMENT ---
+      const destTod = getTimeOfDay(destHH);
+      const intro = role === 'Captain'
+        ? `A very good ${destTod}, Ladies and Gentlemen. This is your Captain${captainName ? ", " + captainName + "," : ""} back with more flight details.`
+        : `A very good ${destTod}, Ladies and Gentlemen. This is your Pilot${pilotName ? ", " + pilotName + "," : ""} back with more flight details.`;
+      paragraphs.push(intro);
+      paragraphs.push(descentText);
 
-        const cabinCommand = "Cabin Crew prepare the cabin for arrival.";
+      let timeDiffText = "";
+      if (absDiffMins === 0) {
+        timeDiffText = `There is no time difference between ${originCity} and ${destCity}.`;
+      } else {
+        const parts = [];
+        if (diffHours > 0) parts.push(`${diffHours} hour${diffHours !== 1 ? 's' : ''}`);
+        if (diffMins > 0) parts.push(`${diffMins} minute${diffMins !== 1 ? 's' : ''}`);
+        const article = diffHours > 0 ? getArticleForNumber(diffHours) : getArticleForNumber(diffMins);
+        timeDiffText = `There is ${article} ${parts.join(' and ')} time difference between ${originCity} and ${destCity}. If you'd like to adjust your timepieces, the current time in ${destCity} is ${curTimeStr}.`;
+      }
+      paragraphs.push(timeDiffText);
 
-        let txt = `${intro}\n\n`;
-        txt += `${descentText}\n\n`;
-        txt += `${timeDiffText}\n\n`;
-        txt += `The current weather at destination is ${weather} with a ground temperature of ${tempStr}.${scpText}\n\n`;
-        txt += `${closingText}\n\n`;
-        txt += `${cabinCommand}`;
+      const spokenWeather = embellishedWeatherMap[weather] || weather;
+      paragraphs.push(`The latest weather report for ${destCity} indicates ${spokenWeather}, with a ground temperature of ${tempStr}.`);
 
-        setOutput(txt);
+      // Optional Expected Arrival Delay
+      if (includeDelay) {
+        const delayLead = delayReason
+          ? `Due to ${delayReason}, we sincerely apologise for the delayed arrival into ${destCity} and any inconvenience this may cause.`
+          : `We sincerely apologise for the delayed arrival into ${destCity} and any inconvenience this may cause.`;
+        paragraphs.push(`${delayLead} Should you require any assistance with your connecting flights, you may approach our ground staff upon disembarkation, who will be glad to assist you with your onward travel arrangements.`);
+      }
+
+      // Optional SCP (Exact standard verbatim phrasing)
+      if (isSCP) {
+        paragraphs.push(scpVerbatim);
+      }
+
+      // Optional Singapore Welcome Home (STRICTLY WSSS ONLY, NO Changi transit mention)
+      if (arrivalCode === 'WSSS' && includeWelcomeHome) {
+        paragraphs.push(`For those of you visiting Singapore, we extend a very warm welcome to sunny Singapore and hope you have a memorable stay. And to all Singaporeans and residents of Singapore, a very warm welcome home.`);
+      }
+
+      // Optional Festive / Seasonal Greeting
+      const festive = getFestiveGreeting('arr_festive', 'arr_festiveCustom');
+      if (festive) paragraphs.push(festive);
+
+      // Closing
+      const closing = role === 'Captain'
+        ? `On behalf of my crew, it has been our pleasure having you on board. We wish you a pleasant ${dayOrEvening} ahead, and once again, thank you for flying with Singapore Airlines.`
+        : `On behalf of Captain ${captainName || "(Name)"} and the entire crew, it has been our pleasure having you on board. We wish you a pleasant ${dayOrEvening} ahead, and once again, thank you for flying with Singapore Airlines.`;
+      paragraphs.push(closing);
+
+      // Cabin Crew Command (includes "please")
+      const cabinCmd = isSCP
+        ? `Cabin Crew, please secure the cabin for landing.`
+        : `Cabin Crew, please prepare the cabin for arrival.`;
+      paragraphs.push(cabinCmd);
+
+      setOutput(paragraphs.join('\n\n'));
     }
 
-    // --- IRROPS TAB ---
+    // =========================================================================
+    // GENERATOR 3: IRREGULARITIES (IRROPS)
+    // =========================================================================
     function updateIrropsFields() {
-        if(arrivalClockInterval) { clearInterval(arrivalClockInterval); document.getElementById('liveClockPanel').classList.add('hidden'); }
-        const s = document.getElementById('irr_scenario').value;
-        const reasonField = document.getElementById('irr_reasonText');
-        const actionField = document.getElementById('irr_action');
-        
-        let text = "";
-        let defAction = "delayed";
+      stopLiveClock();
+      const s = document.getElementById('irr_scenario').value;
+      const reasonField = document.getElementById('irr_reasonText');
+      const actionField = document.getElementById('irr_action');
 
-        switch(s) {
-            case 'late_inbound': text = "the late arrival of the inbound aircraft"; break;
-            case 'late_boarding': text = "late boarding (passengers not seated)"; break;
-            case 'congestion': text = "airport congestion"; break;
-            case 'weather_dest': text = "adverse weather at the destination"; break;
-            case 'atc': text = "air traffic control restrictions"; break;
-            case 'crew': text = "crew requirements"; break;
-            case 'tech_simple': text = "a technical issue (e.g. with aircraft tyres)"; break;
-            case 'tech_complex': text = "a technical issue"; break;
-            case 'baggage': text = "the offloading of baggage for passengers who missed the flight"; break;
-            
-            case 'medical': text = "passengers requiring immediate medical attention"; defAction = 'return'; break;
-            case 'lithium': text = "the removal of spare lithium batteries in the cargo hold"; defAction = 'return'; break;
-            case 'security': text = "security requirements"; defAction = 'return'; break;
-            case 'tech_rtb': text = "a technical issue"; defAction = 'return'; break;
-            case 'unruly': text = "an unforeseen situation involving a passenger that requires immediate attention"; defAction = 'return'; break;
-            
-            case 'weather_div': text = "deteriorating weather conditions over the destination"; defAction = 'divert'; break;
-            case 'atc_closure': text = "airspace closure"; defAction = 'divert'; break;
-        }
-        
-        reasonField.value = text;
-        actionField.value = defAction;
-        checkIrrAction();
+      let text = "";
+      let defAction = "delayed";
+
+      switch (s) {
+        case 'late_inbound': text = "the late arrival of the inbound aircraft"; break;
+        case 'late_boarding': text = "late boarding (passengers not seated)"; break;
+        case 'congestion': text = "airport congestion"; break;
+        case 'weather_dest': text = "adverse weather at the destination"; break;
+        case 'atc': text = "air traffic control restrictions"; break;
+        case 'crew': text = "crew requirements"; break;
+        case 'tech_simple': text = "a technical issue (e.g. with aircraft tyres)"; break;
+        case 'tech_complex': text = "a technical issue"; break;
+        case 'baggage': text = "the offloading of baggage for passengers who missed the flight"; break;
+        case 'medical': text = "passengers requiring immediate medical attention"; defAction = 'return'; break;
+        case 'lithium': text = "the removal of spare lithium batteries in the cargo hold"; defAction = 'return'; break;
+        case 'security': text = "security requirements"; defAction = 'return'; break;
+        case 'tech_rtb': text = "a technical issue"; defAction = 'return'; break;
+        case 'unruly': text = "an unforeseen situation involving a passenger that requires immediate attention"; defAction = 'return'; break;
+        case 'weather_div': text = "deteriorating weather conditions over the destination"; defAction = 'divert'; break;
+        case 'atc_closure': text = "airspace closure"; defAction = 'divert'; break;
+      }
+
+      reasonField.value = text;
+      actionField.value = defAction;
+      checkIrrAction();
     }
 
     function checkIrrAction() {
-        const act = document.getElementById('irr_action').value;
-        const durLabel = document.getElementById('irr_durationLabel');
-        const locInput = document.getElementById('irr_durationLocation');
-        const timeGroup = document.getElementById('irr_durationTimeGroup');
-        
-        if (act === 'delayed') {
-            durLabel.textContent = "Duration";
-            locInput.classList.add('hidden');
-            timeGroup.classList.remove('hidden');
-        } else {
-            durLabel.textContent = "Airport/Location";
-            locInput.classList.remove('hidden');
-            timeGroup.classList.add('hidden');
-        }
+      const act = document.getElementById('irr_action').value;
+      const durLabel = document.getElementById('irr_durationLabel');
+      const locInput = document.getElementById('irr_durationLocation');
+      const timeGroup = document.getElementById('irr_durationTimeGroup');
+
+      if (act === 'delayed') {
+        durLabel.textContent = "Duration";
+        locInput.classList.add('hidden');
+        timeGroup.classList.remove('hidden');
+      } else {
+        durLabel.textContent = "Airport/Location";
+        locInput.classList.remove('hidden');
+        timeGroup.classList.add('hidden');
+      }
     }
 
     function generateIrrops() {
-        if(arrivalClockInterval) { clearInterval(arrivalClockInterval); document.getElementById('liveClockPanel').classList.add('hidden'); }
-        const intro = getStandardIntro('irr', 'irr_speakerRole', 'irr_speakerName');
-        const reason = document.getElementById('irr_reasonText').value;
-        const action = document.getElementById('irr_action').value;
-        const closing = document.getElementById('irr_closing').value;
-        
-        let actText = "";
-        let val = "";
-        
-        if (action === 'delayed') {
-             val = formatDuration('irr_durationVal', 'irr_durationUnit');
-             actText = `will be delayed for approximately ${val}`;
-        } else {
-             val = document.getElementById('irr_durationLocation').value;
-             if (action === 'return') actText = `had to return to ${val || "(Location)"}`;
-             else actText = `had to divert to ${val || "(Location)"}`;
-        }
+      stopLiveClock();
+      const intro = getStandardIntro('irr_speakerRole', 'irr_speakerName');
+      const reason = document.getElementById('irr_reasonText').value;
+      const action = document.getElementById('irr_action').value;
+      const closing = document.getElementById('irr_closing').value;
 
-        let closeText = "";
-        if (closing === 'gate') closeText = "I shall come back to you on the situation once we are at the gate.";
-        else if (closing === 'further') closeText = "I shall come back to you on the situation once we have further updates.";
-        
-        if (document.getElementById('irr_scenario').value === 'weather_div') {
-             actText += ". The adverse weather is forecast to last for at least the next (Time), and we anticipate a significant delay before we can land";
-        }
+      let actText = "";
+      if (action === 'delayed') {
+        actText = `will be delayed for approximately ${formatDuration('irr_durationVal', 'irr_durationUnit')}`;
+      } else {
+        const val = document.getElementById('irr_durationLocation').value;
+        actText = action === 'return' ? `had to return to ${val || "(Location)"}` : `had to divert to ${val || "(Location)"}`;
+      }
 
-        let txt = `${intro}\n\n`;
-        txt += `Due to ${reason}, the flight ${actText}.\n\n`;
-        txt += `I would like to apologise for the inconvenience caused.\n\n`;
-        if (closeText) txt += `${closeText}`;
+      if (document.getElementById('irr_scenario').value === 'weather_div') {
+        actText += ". The adverse weather is forecast to last for at least the next (Time), and we anticipate a significant delay before we can land";
+      }
 
-        setOutput(txt);
+      let closeText = "";
+      if (closing === 'gate') closeText = "I shall come back to you on the situation once we are at the gate.";
+      else if (closing === 'further') closeText = "I shall come back to you on the situation once we have further updates.";
+
+      let txt = `${intro}\n\nDue to ${reason || "(Reason)"}, the flight ${actText}.\n\nI would like to apologise for the inconvenience caused.`;
+      if (closeText) txt += `\n\n${closeText}`;
+
+      setOutput(txt);
     }
 
-    // --- CREEPING DELAY TAB ---
+    // =========================================================================
+    // GENERATOR 4: CREEPING DELAY
+    // =========================================================================
     function generateCreep() {
-        if(arrivalClockInterval) { clearInterval(arrivalClockInterval); document.getElementById('liveClockPanel').classList.add('hidden'); }
-        const intro = getStandardIntro('crp', 'crp_speakerRole', 'crp_speakerName');
-        const stage = document.querySelector('input[name="creepStage"]:checked').value;
-        const depTime = document.getElementById('creep_depTime').value;
-        const resolvedGroup = document.getElementById('creep_resolvedTimeGroup');
+      stopLiveClock();
+      const intro = getStandardIntro('crp_speakerRole', 'crp_speakerName');
+      const stage = document.querySelector('input[name="creepStage"]:checked').value;
+      const depTime = document.getElementById('creep_depTime').value;
+      document.getElementById('creep_resolvedTimeGroup').classList.toggle('hidden', stage !== 'resolved');
 
-        if (stage === 'resolved') resolvedGroup.classList.remove('hidden');
-        else resolvedGroup.classList.add('hidden');
+      let txt = "";
+      if (stage === 'initial') {
+        txt = `${intro} Our flight departure will be slightly delayed due to a technical issue. We apologise for the inconvenience caused. We are working with the ground staff and will provide an update soon as we can. Please reach out to our cabin crew if you require any assistance. Thank you.`;
+      } else if (stage === '30') {
+        txt = `${intro} We regret the extended delay caused by the technical issue. Please accept our sincere apologies for the inconvenience caused. We are in regular contact with the ground staff and the engineers who are working to rectify the issue. Thank you for your patience.`;
+      } else if (stage === '60') {
+        txt = `${intro} Thank you for your patience. We have been advised that more time is required to resolve the technical issue and we sincerely apologise for the delay.\n\nTo facilitate a quicker departure once the issue is fixed, all passengers will continue to remain on board the aircraft. Our Cabin Crew will continue to serve refreshments and ensure that you are comfortable on board the aircraft. Please reach out to our Cabin Crew if you require assistance. Thank you, once again, for your understanding.`;
+      } else if (stage === '180') {
+        txt = `${intro} Thank you for your continued patience. Based on the latest update from our engineers, we understand that more time is required to rectify the technical issue.\n\nAs a result, we would like to inform you that all passengers have the option to disembark or voluntarily offload themselves.\n\nPlease reach out to our Cabin Crew if you require any assistance. We will provide updates as soon as we can. Thank you, once again, for your patience and understanding.`;
+      } else if (stage === 'cancel') {
+        txt = `${intro} Thank you for your patience. Our engineers have advised that the technical issue cannot be rectified at this time, and we regret that we have to cancel this flight.\n\nWe sincerely apologise for the inconvenience this has caused.\n\nOur Cabin Crew will guide you as you disembark the aircraft, and our ground staff will provide further assistance inside the gatehold room. Thank you for your understanding, and we are sorry once again.`;
+      } else if (stage === 'resolved') {
+        txt = `${intro} I have some good news for you. The technical issue has been resolved. Our estimated departure time is ${depTime || "(Time)"}. We thank you for your continued patience. In the meantime, our Cabin Crew will continue to serve refreshments, and you are welcome to enjoy the inflight-entertainment. We will begin preparations for departure shortly. Please reach out to our Cabin Crew if you require assistance. Thank you.`;
+      }
 
-        let txt = "";
-        
-        if (stage === 'initial') {
-            txt = `${intro} Our flight departure will be slightly delayed due to a technical issue. We apologise for the inconvenience caused. We are working with the ground staff and will provide an update soon as we can. Please reach out to our cabin crew if you require any assistance. Thank you.`;
-        } else if (stage === '30') {
-            txt = `${intro} We regret the extended delay caused by the technical issue. Please accept our sincere apologies for the inconvenience caused. We are in regular contact with the ground staff and the engineers who are working to rectify the issue. Thank you for your patience.`;
-        } else if (stage === '60') {
-            txt = `${intro} Thank you for your patience. We have been advised that more time is required to resolve the technical issue and we sincerely apologise for the delay.\n\nTo facilitate a quicker departure once the issue is fixed, all passengers will continue to remain on board the aircraft. Our Cabin Crew will continue to serve refreshments and ensure that you are comfortable on board the aircraft. Please reach out to our Cabin Crew if you require assistance. Thank you, once again, for your understanding.`;
-        } else if (stage === '180') {
-            txt = `${intro} Thank you for your continued patience. Based on the latest update from our engineers, we understand that more time is required to rectify the technical issue.\n\nAs a result, we would like to inform you that all passengers have the option to disembark or voluntarily offload themselves.\n\nPlease reach out to our Cabin Crew if you require any assistance. We will provide updates as soon as we can. Thank you, once again, for your patience and understanding.`;
-        } else if (stage === 'cancel') {
-            txt = `${intro} Thank you for your patience. Our engineers have advised that the technical issue cannot be rectified at this time, and we regret that we have to cancel this flight.\n\nWe sincerely apologise for the inconvenience this has caused.\n\nOur Cabin Crew will guide you as you disembark the aircraft, and our ground staff will provide further assistance inside the gatehold room. Thank you for your understanding, and we are sorry once again.`;
-        } else if (stage === 'resolved') {
-            txt = `${intro} I have some good news for you. The technical issue has been resolved. Our estimated departure time is ${depTime || "(Time)"}. We thank you for your continued patience. In the meantime, our Cabin Crew will continue to serve refreshments, and you are welcome to enjoy the inflight-entertainment. We will begin preparations for departure shortly. Please reach out to our Cabin Crew if you require assistance. Thank you.`;
-        }
-
-        setOutput(txt);
+      setOutput(txt);
     }
 
-    // --- TURBULENCE TAB ---
+    // =========================================================================
+    // GENERATOR 5: TURBULENCE
+    // =========================================================================
     function generateTurbulence(type) {
-        if(arrivalClockInterval) { clearInterval(arrivalClockInterval); document.getElementById('liveClockPanel').classList.add('hidden'); }
-        const intro = getStandardIntro('trb', 'trb_speakerRole', 'trb_speakerName');
-        let txt = "";
-        if (type === 'pa1') {
-            txt = `${intro} For your safety, please fasten your seat belts.\n\n(Internal to Crew) Cabin Crew, to continue service/duties with caution.`;
-        } else if (type === 'pa2') {
-            txt = `(Internal to Crew) Cabin Crew, please suspend service and be seated.\n\n${intro} For your safety, please fasten your seat belts.`;
-        } else if (type === 'reassure') {
-            const nature = document.getElementById('turb_nature').value || "(Nature)";
-            const dur = formatDuration('turb_durationVal', 'turb_durationUnit');
-            txt = `${intro} We are currently experiencing unforecasted turbulence associated with ${nature}. We expect the situation to improve in ${dur}. For your safety, please remain seated with your seat belt fastened.`;
-        }
-        setOutput(txt);
+      stopLiveClock();
+      const intro = getStandardIntro('trb_speakerRole', 'trb_speakerName');
+      let txt = "";
+      if (type === 'pa1') {
+        txt = `${intro} For your safety, please fasten your seat belts.\n\n(Internal to Crew) Cabin Crew, to continue service/duties with caution.`;
+      } else if (type === 'pa2') {
+        txt = `(Internal to Crew) Cabin Crew, please suspend service and be seated.\n\n${intro} For your safety, please fasten your seat belts.`;
+      } else if (type === 'reassure') {
+        const nature = document.getElementById('turb_nature').value || "(Nature)";
+        const dur = formatDuration('turb_durationVal', 'turb_durationUnit');
+        txt = `${intro} We are currently experiencing unforecasted turbulence associated with ${nature}. We expect the situation to improve in ${dur}. For your safety, please remain seated with your seat belt fastened.`;
+      }
+      setOutput(txt);
     }
 
-    // --- MISC TAB ---
+    // =========================================================================
+    // GENERATOR 6: MISC
+    // =========================================================================
     function generateMisc(type) {
-        if(arrivalClockInterval) { clearInterval(arrivalClockInterval); document.getElementById('liveClockPanel').classList.add('hidden'); }
-        const intro = getStandardIntro('msc', 'msc_speakerRole', 'msc_speakerName');
-        let txt = "";
-        if (type === 'goaround') {
-            const r = document.getElementById('misc_goAroundReason').value || "(Reason)";
-            const t = formatDuration('misc_goAroundVal', 'misc_goAroundUnit');
-            txt = `${intro}\n\nDue to ${r}, we have discontinued our approach and landing and will be making another approach shortly.\n\nPlease remain seated with your seat belts fastened. We expect to land in ${t}.\n\nRest assured that there is no cause for concern. Thank you for your patience and understanding.`;
-        } else if (type === 'warm') {
-            const t = formatDuration('misc_warmVal', 'misc_warmUnit');
-            txt = `${intro} speaking.\n\nYou may have noticed that the cabin temperature is warmer than usual at the moment. This is due to the temporary unavailability of our ground cooling system.\n\nOnce we start our engines in approximately ${t}, the aircraft's main air conditioning will become fully operational, and the cabin will cool down quickly.\n\nWe appreciate your patience and understanding. Thank you.`;
-        }
-        setOutput(txt);
+      stopLiveClock();
+      const intro = getStandardIntro('msc_speakerRole', 'msc_speakerName');
+      let txt = "";
+      if (type === 'goaround') {
+        const r = document.getElementById('misc_goAroundReason').value || "(Reason)";
+        const t = formatDuration('misc_goAroundVal', 'misc_goAroundUnit');
+        txt = `${intro}\n\nDue to ${r}, we have discontinued our approach and landing and will be making another approach shortly.\n\nPlease remain seated with your seat belts fastened. We expect to land in ${t}.\n\nRest assured that there is no cause for concern. Thank you for your patience and understanding.`;
+      } else if (type === 'warm') {
+        const t = formatDuration('misc_warmVal', 'misc_warmUnit');
+        txt = `${intro} speaking.\n\nYou may have noticed that the cabin temperature is warmer than usual at the moment. This is due to the temporary unavailability of our ground cooling system.\n\nOnce we start our engines in approximately ${t}, the aircraft's main air conditioning will become fully operational, and the cabin will cool down quickly.\n\nWe appreciate your patience and understanding. Thank you.`;
+      }
+      setOutput(txt);
     }
 
-    // --- INIT ---
+    // =========================================================================
+    // FIRST-LOAD PREVIEW DEFAULTS & INITIALIZATION
+    // =========================================================================
+    function applyFirstLoadDefaults() {
+      openTab('arrival');
+      document.getElementById('arr_embellished').checked = true;
+      document.getElementById('arr_speakerRole').value = 'Pilot';
+      document.getElementById('arr_pilotName').value = 'Alex Tan';
+      document.getElementById('arr_captainName').value = 'Lim';
+      document.getElementById('arr_originAirport').value = 'EGLL';
+      document.getElementById('arr_arrivalAirport').value = 'WSSS';
+      document.getElementById('arr_todMinutes').value = '20';
+      document.getElementById('arr_zuluHH').value = '10';
+      document.getElementById('arr_zuluMM').value = '30';
+      document.getElementById('arr_weather').value = 'Partly Cloudy';
+      document.getElementById('arr_temp').value = '29';
+      document.getElementById('arr_welcomeHomeToggle').checked = true;
+      document.getElementById('arr_delayToggle').checked = false;
+      document.getElementById('arr_festive').value = 'none';
+      document.getElementById('arr_scp').checked = false;
+      document.getElementById('wakeLockToggle').checked = true;
+      applyOutputFontSize(16);
+    }
+
+    function syncAllUIControls() {
+      [
+        'arr_embellished',
+        'arr_delayToggle',
+        'arr_festive',
+        'welc_festive',
+        'arr_speakerRole',
+        'arr_arrivalAirport',
+        'arr_manualOffsetToggle',
+        'arr_originManualOffsetToggle',
+        'irr_speakerRole',
+        'crp_speakerRole',
+        'trb_speakerRole',
+        'msc_speakerRole',
+        'irr_action'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.dispatchEvent(new Event('change'));
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-        populateData();
-        
-        // Manual GMT Toggle (Arrival)
-        const tog = document.getElementById('arr_manualOffsetToggle');
-        const grp = document.getElementById('arr_manualOffsetGroup');
-        tog.addEventListener('change', () => {
-             if(tog.checked) grp.classList.remove('hidden');
-             else grp.classList.add('hidden');
-        });
+      populateData();
 
-        // Manual GMT Toggle (Origin)
-        const togOrigin = document.getElementById('arr_originManualOffsetToggle');
-        const grpOrigin = document.getElementById('arr_originManualOffsetGroup');
-        togOrigin.addEventListener('change', () => {
-             if(togOrigin.checked) grpOrigin.classList.remove('hidden');
-             else grpOrigin.classList.add('hidden');
-        });
+      // Manual GMT Toggles
+      const togArr = document.getElementById('arr_manualOffsetToggle');
+      togArr.addEventListener('change', () => {
+        document.getElementById('arr_manualOffsetGroup').classList.toggle('hidden', !togArr.checked);
+      });
 
-        // Setup Speaker Toggles
-        // ARRIVAL TAB: Custom logic for Captain Name display (show when Pilot selected)
-        const arrRoleSel = document.getElementById('arr_speakerRole');
-        if(arrRoleSel) {
-            arrRoleSel.addEventListener('change', () => {
-                const isPilot = arrRoleSel.value === 'Pilot';
-                const captGroup = document.getElementById('arr_captainNameGroup');
-                if(isPilot) captGroup.classList.remove('hidden');
-                else captGroup.classList.add('hidden');
-            });
-        }
+      const togOrg = document.getElementById('arr_originManualOffsetToggle');
+      togOrg.addEventListener('change', () => {
+        document.getElementById('arr_originManualOffsetGroup').classList.toggle('hidden', !togOrg.checked);
+      });
 
-        // Other Tabs: Standard toggle
-        setupSpeakerToggle('irr_speakerRole', 'irr_speakerNameGroup');
-        setupSpeakerToggle('crp_speakerRole', 'crp_speakerNameGroup');
-        setupSpeakerToggle('trb_speakerRole', 'trb_speakerNameGroup');
-        setupSpeakerToggle('msc_speakerRole', 'msc_speakerNameGroup');
+      // Embellished Mode Toggle
+      const arrEmb = document.getElementById('arr_embellished');
+      arrEmb.addEventListener('change', () => {
+        document.getElementById('arr_embellishedOptions').classList.toggle('hidden', !arrEmb.checked);
+        updateArrivalSpeakerFields();
+      });
 
-        // Copy Button
-        document.getElementById('copyButton').addEventListener('click', () => {
-            const el = document.getElementById('mainOutput');
-            if(el.value) {
-                el.select();
-                document.execCommand('copy');
-                alert("Copied to clipboard!");
+      // Delay Toggle
+      const arrDelay = document.getElementById('arr_delayToggle');
+      arrDelay.addEventListener('change', () => {
+        document.getElementById('arr_delayReasonGroup').classList.toggle('hidden', !arrDelay.checked);
+      });
+
+      // Festive Custom Inputs
+      const arrFest = document.getElementById('arr_festive');
+      arrFest.addEventListener('change', () => {
+        document.getElementById('arr_festiveCustom').classList.toggle('hidden', arrFest.value !== 'custom');
+      });
+
+      const welcFest = document.getElementById('welc_festive');
+      welcFest.addEventListener('change', () => {
+        document.getElementById('welc_festiveCustom').classList.toggle('hidden', welcFest.value !== 'custom');
+      });
+
+      // Arrival Airport -> Update SIN Status
+      document.getElementById('arr_arrivalAirport').addEventListener('change', updateSinWelcomeStatus);
+
+      // Speaker Toggles
+      document.getElementById('arr_speakerRole').addEventListener('change', updateArrivalSpeakerFields);
+      setupSpeakerToggle('irr_speakerRole', 'irr_speakerNameGroup');
+      setupSpeakerToggle('crp_speakerRole', 'crp_speakerNameGroup');
+      setupSpeakerToggle('trb_speakerRole', 'trb_speakerNameGroup');
+      setupSpeakerToggle('msc_speakerRole', 'msc_speakerNameGroup');
+
+      // Swap Airports
+      document.getElementById('swapAirportsButton').addEventListener('click', () => {
+        const o = document.getElementById('arr_originAirport');
+        const a = document.getElementById('arr_arrivalAirport');
+        const temp = o.value;
+        o.value = a.value;
+        a.value = temp;
+        updateSinWelcomeStatus();
+        saveState();
+      });
+
+      // Airport Search (Matches ICAO, IATA, or Name)
+      ['arr_origin', 'arr_arrival'].forEach(prefix => {
+        document.getElementById(`${prefix}Search`).addEventListener('input', function() {
+          const val = this.value.trim().toUpperCase();
+          if (!val) return;
+          const sel = document.getElementById(`${prefix}Airport`);
+          for (let i = 0; i < sel.options.length; i++) {
+            const code = sel.options[i].value;
+            if (!code) continue;
+            const data = airportData[code];
+            const haystack = `${code} ${data.iata} ${data.name} ${data.announcementName} ${data.shortName}`.toUpperCase();
+            if (haystack.includes(val)) {
+              sel.selectedIndex = i;
+              break;
             }
+          }
+          if (prefix === 'arr_arrival') updateSinWelcomeStatus();
+          saveState();
         });
-        
-        // Dark Mode
-        document.getElementById('darkModeToggle').addEventListener('change', function() {
-            if(this.checked) document.body.classList.add('night-mode');
-            else document.body.classList.remove('night-mode');
-        });
+      });
 
-        // Swap Airports
-        document.getElementById('swapAirportsButton').addEventListener('click', () => {
-            const o = document.getElementById('arr_originAirport');
-            const a = document.getElementById('arr_arrivalAirport');
-            const temp = o.value;
-            o.value = a.value;
-            a.value = temp;
-            saveState(); // Trigger save after swap
-        });
-
-        // Search logic
-        ['arr_origin', 'arr_arrival'].forEach(prefix => {
-            document.getElementById(`${prefix}Search`).addEventListener('input', function() {
-                const val = this.value.toUpperCase();
-                const sel = document.getElementById(`${prefix}Airport`);
-                for (let i = 0; i < sel.options.length; i++) {
-                    const txt = sel.options[i].text.toUpperCase();
-                    if (txt.includes(val) || sel.options[i].value.includes(val)) {
-                        sel.selectedIndex = i;
-                        break;
-                    }
-                }
-                saveState(); // Save state on search
-            });
-        });
-        
-        // --- OFFLINE RESTORE & UI SYNC ---
-        const wasRestored = restoreState();
-        
-        // Ensure UI panels show correctly based on restored checkbox states
-        if (arrRoleSel) arrRoleSel.dispatchEvent(new Event('change'));
-        ['arr_manualOffsetToggle', 'arr_originManualOffsetToggle', 'irr_speakerRole', 'crp_speakerRole', 'trb_speakerRole', 'msc_speakerRole', 'irr_scenario', 'irr_action'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.dispatchEvent(new Event('change'));
-        });
-
-        if (!wasRestored) {
-            checkIrrAction();
+      // Copy to Clipboard (iFrame-safe)
+      const copyBtn = document.getElementById('copyButton');
+      let copyTimer = null;
+      copyBtn.addEventListener('click', () => {
+        const el = document.getElementById('mainOutput');
+        if (!el.value) {
+          showToast("Nothing to copy yet.");
+          return;
         }
+        el.select();
+        el.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        copyBtn.textContent = "Copied!";
+        copyBtn.classList.add('copied');
+        showToast("Announcement copied to clipboard.");
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.textContent = "Copy to Clipboard";
+          copyBtn.classList.remove('copied');
+        }, 1800);
+      });
 
-        // Attach listeners so everything saves automatically from now on
-        attachStateListeners();
+      // Reset Button
+      document.getElementById('resetButton').addEventListener('click', () => {
+        localStorage.removeItem(STATE_KEY);
+        document.querySelectorAll('input[type="text"], input[type="number"]').forEach(i => i.value = '');
+        applyFirstLoadDefaults();
+        syncAllUIControls();
+        generateArrival();
+        showToast("Form reset to default preview.");
+      });
+
+      // Dark Mode Toggle
+      document.getElementById('darkModeToggle').addEventListener('change', function() {
+        document.body.classList.toggle('night-mode', this.checked);
+      });
+
+      // Keep Awake Toggle & Re-acquisition
+      const wakeToggle = document.getElementById('wakeLockToggle');
+      wakeToggle.addEventListener('change', () => {
+        if (wakeToggle.checked) requestWakeLock();
+        else releaseWakeLock();
+        saveState();
+      });
+
+      const engageWakeOnGesture = () => {
+        if (document.getElementById('wakeLockToggle').checked && !wakeLockSentinel && !fallbackActive) {
+          requestWakeLock();
+        }
+      };
+      ['click', 'touchstart', 'keydown'].forEach(evt => {
+        window.addEventListener(evt, engageWakeOnGesture, { once: true, passive: true });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && document.getElementById('wakeLockToggle').checked) {
+          requestWakeLock();
+        }
+      });
+
+      // Auto-expand textarea & Font Size Controls
+      document.getElementById('mainOutput').addEventListener('input', autoResizeOutput);
+      document.getElementById('fontDecBtn').addEventListener('click', () => {
+        applyOutputFontSize(currentOutputFontSize - 1);
+        saveState();
+      });
+      document.getElementById('fontIncBtn').addEventListener('click', () => {
+        applyOutputFontSize(currentOutputFontSize + 1);
+        saveState();
+      });
+      window.addEventListener('resize', autoResizeOutput);
+      window.addEventListener('orientationchange', () => setTimeout(autoResizeOutput, 120));
+
+      // Restore Saved State OR Load Default Preview
+      const wasRestored = restoreState();
+      if (!wasRestored) {
+        applyFirstLoadDefaults();
+        syncAllUIControls();
+        checkIrrAction();
+        generateArrival();
+      } else {
+        syncAllUIControls();
+        autoResizeOutput();
+      }
+
+      if (document.getElementById('wakeLockToggle').checked) {
+        requestWakeLock();
+      }
+
+      // Auto-save on all future edits
+      document.body.addEventListener('input', saveState);
+      document.body.addEventListener('change', saveState);
+      document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(saveState, 50));
+      });
     });
   </script>
 </body>
